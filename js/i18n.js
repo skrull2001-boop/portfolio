@@ -27,6 +27,7 @@ window.I18N_EN = {
   "cb.f1": "Numbers and codes are checked against the notes before they are shown. If a fact is missing, it says so.",
   "cb.f2": "Projects with checklists, daily tasks and deadlines, an archive, a 3D map of the notes and Ctrl K search.",
   "cb.f3": "Passwords and codes are hidden automatically in answers.",
+  "cb.f4": "A core that is already complete and built to grow: from a small office to larger companies, in any sector. Multiple sites and users with permissions are the next step.",
   "cb.k1": "correct on unseen questions", "cb.k2": "notes, pages under 0.5 s", "cb.k3": "people at once, no data lost",
   "cb.limit": "Out of 57 unseen questions it got only one wrong: that is why every answer keeps its source next to it, checkable in a second.",
   "cb.t1": "Ollama · Qwen3 8B", "cb.t2": "hybrid search bge-m3 + FTS5", "cb.t3": "Python", "cb.t4": "offline",
