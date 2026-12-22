@@ -137,9 +137,9 @@
   }
 
   /* ================= Hero: 4 finestre equilibrate ================= */
-  const cards = ['.k1', '.k2', '.k3', '.k4'].map((s) => $(s));
-  const SX = [-1, 1, -1, 1], SY = [-1, -1, 1, 1], Z = [30, -10, -30, 50];
-  const st = { p: 0, mx: 0, my: 0, tx: 0, ty: 0, kk: cards.map(() => ({ v: 0 })), hov: -1, h: [0, 0, 0, 0], t: 0, hx: [0, 0, 0, 0], hy: [0, 0, 0, 0] };
+  const cards = ['.k1', '.k2', '.k3', '.k4', '.k5'].map((s) => $(s));
+  const SX = [-1, 1, -1, 1, 0], SY = [-1, -1, 1, 1, 0], Z = [30, -10, -30, 50, 110];
+  const st = { p: 0, mx: 0, my: 0, tx: 0, ty: 0, kk: cards.map(() => ({ v: 0 })), hov: -1, h: cards.map(() => 0), t: 0, hx: cards.map(() => 0), hy: cards.map(() => 0) };
   function deckRender() {
     const area = $('#deck-area'); const W = area.clientWidth, H = area.clientHeight;
     st.mx += (st.tx - st.mx) * 0.06; st.my += (st.ty - st.my) * 0.06; st.t += 0.016;

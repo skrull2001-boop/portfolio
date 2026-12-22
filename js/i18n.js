@@ -20,7 +20,7 @@ window.I18N_EN = {
   "num.d": "trading bots built and tested",
   "w.eye": "Work",
   "w.title": "Five projects, one thread: <span class=\"grad\">AI inside real work.</span>",
-  "cb.bar": "ingenya · local AI, no cloud", "cb.new": "new",
+  "cb.bar": "ingenya · local AI, no cloud", "cb.new": "new", "cb.link": "Discover Ingenya",
   "cb.eye": "Product · for any business or trade",
   "cb.title": "Ingenya. <span class=\"grad\">AI made for your company, with your company.</span>",
   "cb.lead": "You don't need to turn your company upside down to use AI: it just needs a brain. Ingenya reads the notes a company already has (Obsidian folders, plain text files) and answers like a colleague would, for any business or trade. Every answer shows the note it comes from, with the passage highlighted. Everything runs on the PC: documents never leave it and there is no monthly AI bill.",

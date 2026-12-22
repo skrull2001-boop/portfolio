@@ -387,3 +387,9 @@ html[lang="it"] .lang [data-l="it"], html[lang="en"] .lang [data-l="en"] { color
 .cb-thumbs img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-radius: 9.4px; border: 1px solid rgba(255, 255, 255, .14); }
 .cb-vis .note { color: var(--muted); }
 @media (max-width: 900px) { .cb { grid-template-columns: 1fr; } }
+
+/* Ingenya: quinta casella al centro, davanti alle altre, con video in loop */
+.k5 { left: 18%; top: 14%; width: 62%; border-color: rgba(139, 107, 255, .55); box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 34px 70px -20px rgba(0, 0, 0, .8), 0 0 60px -10px rgba(139, 107, 255, .55); display: block; }
+.k5 video { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+.k5 figcaption { background: linear-gradient(90deg, rgba(34, 227, 255, .9), rgba(139, 107, 255, .9)); color: #fff; border-color: transparent; font-weight: 700; }
+.cb-txt .arrow-link { margin-top: 14px; }

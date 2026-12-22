@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- Ingenya · Copyright (c) 2026 Andrea Vacchini. All rights reserved. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ingenya · L'IA fatta per la tua azienda, con la tua azienda</title>
+<meta name="description" content="Ingenya è un assistente IA che risponde con i documenti della tua azienda e mostra sempre la fonte. Gira sui vostri computer, senza cloud e senza abbonamento all'IA. Per ogni settore.">
+<meta property="og:title" content="Ingenya · L'IA fatta per la tua azienda, con la tua azienda">
+<meta property="og:description" content="Risponde con i documenti che l'azienda ha già, mostra sempre la fonte e gira sui vostri computer. Per ogni impresa e mestiere.">
+<meta property="og:image" content="https://skrull2001-boop.github.io/portfolio/ingenya/img/poster.jpg">
+<meta property="og:url" content="https://skrull2001-boop.github.io/portfolio/ingenya/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6ecfb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%236b4dff'/%3E%3Ccircle cx='6' cy='9' r='3' fill='%2322c8e3'/%3E%3Ccircle cx='26' cy='8' r='3' fill='%238b6bff'/%3E%3Ccircle cx='24' cy='25' r='3' fill='%23b44dff'/%3E%3Ccircle cx='7' cy='24' r='3' fill='%234f8bff'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://skrull2001-boop.github.io/portfolio/ingenya/">
+<link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: H; src: url(hanken.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+:root { --ink: #0d1b3a; --soft: #3d4c70; --muted: #5d6b8c; --line: rgba(13, 27, 58, .09); --ciano: #0aa6c4; --viola: #6b4dff; --rosa: #b44dff;
+  --glass: rgba(255, 255, 255, .55); --glass-b: rgba(255, 255, 255, .9); --ombra: 0 30px 60px -34px rgba(60, 50, 160, .5); --dolce: cubic-bezier(.22, 1, .36, 1); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: rgba(107, 77, 255, .35) transparent; }
+body { margin: 0; font: 400 17px/1.6 H, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: linear-gradient(125deg, #d6f6f3 0%, #dcecff 38%, #e8e2ff 70%, #f6e6f6 100%) fixed; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(40vw 34vw at 80% 18%, rgba(139, 107, 255, .2), transparent 70%), radial-gradient(34vw 30vw at 15% 80%, rgba(34, 227, 255, .18), transparent 70%); }
+::selection { background: rgba(107, 77, 255, .22); }
+a { color: var(--viola); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--viola); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+nav { position: sticky; top: 0; z-index: 10; padding: 12px 0; }
+nav .bar { display: flex; align-items: center; gap: 18px; padding: 10px 12px 10px 20px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(18px); box-shadow: 0 10px 30px -22px rgba(60, 50, 160, .5); }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -.03em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 9px; }
+.logo svg { width: 26px; height: 26px; }
+nav .link { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+nav .link a { color: var(--soft); text-decoration: none; font-weight: 550; font-size: 15px; padding: 8px 12px; border-radius: 10px; transition: background .2s, color .2s; }
+nav .link a:hover { background: rgba(255, 255, 255, .7); color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 14px; font-weight: 650; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .25s var(--dolce), box-shadow .25s, background .2s; }
+.btn.pieno { background: var(--ink); color: #fff; box-shadow: 0 12px 26px -14px rgba(13, 27, 58, .8); }
+.btn.pieno:hover { background: var(--viola); transform: translateY(-2px); }
+.btn.vuoto { background: rgba(255, 255, 255, .75); color: var(--ink); border: 1px solid var(--glass-b); }
+.btn.vuoto:hover { background: #fff; transform: translateY(-2px); }
+nav .link a.btn.pieno { color: #fff; padding: 9px 16px; font-size: 15px; }
+nav .link a.btn.pieno:hover { background: var(--viola); }
+
+.hero { padding: 56px 0 40px; display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: 44px; align-items: center; }
+.hero-wrap { max-width: 1360px; }
+h1 { font-size: clamp(42px, 5vw, 70px); line-height: .98; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+h1 em { font-style: normal; background: linear-gradient(90deg, var(--ciano), var(--viola) 60%, var(--rosa)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.sub { margin-top: 22px; font-size: 19px; color: var(--soft); max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.nota { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.nota b { width: 8px; height: 8px; border-radius: 50%; background: #18c38a; box-shadow: 0 0 0 4px rgba(24, 195, 138, .2); flex: none; }
+.schermo { position: relative; perspective: 1400px; }
+.cornice { border-radius: 22px; padding: 10px; background: rgba(255, 255, 255, .5); border: 1px solid var(--glass-b); box-shadow: 0 40px 80px -40px rgba(60, 50, 160, .6); transform: rotateY(-7deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .8s var(--dolce); }
+.cornice video { display: block; width: 100%; height: auto; border-radius: 14px; background: #eef1fb; }
+
+section { padding: 72px 0; }
+h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.035em; font-weight: 780; text-wrap: balance; max-width: 18em; }
+.intro { margin-top: 16px; font-size: 18px; color: var(--soft); max-width: 40em; }
+.passi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+.passo { padding: 26px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(12px); }
+.passo .n { font-size: 44px; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--viola); }
+.passo h3 { font-size: 20px; margin: 14px 0 8px; letter-spacing: -.02em; }
+.passo p { color: var(--soft); font-size: 16px; }
+
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.duo + .duo { margin-top: 72px; }
+.duo.inv > :first-child { order: 2; }
+.lista { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+.lista li { position: relative; padding-left: 28px; color: var(--soft); }
+.lista li::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #22e3ff, #8b6bff); box-shadow: 0 0 0 4px rgba(139, 107, 255, .14); }
+.lista b { color: var(--ink); font-weight: 650; }
+.foto { border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-b); box-shadow: var(--ombra); transition: transform .6s var(--dolce), box-shadow .6s var(--dolce); }
+.foto img { display: block; width: 100%; height: auto; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .foto:hover { transform: perspective(1000px) translateY(-4px) rotateX(1.5deg); box-shadow: 0 44px 80px -40px rgba(60, 50, 160, .65); } }
+
+.settori { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.settori span { padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .75); border: 1px solid var(--glass-b); font-weight: 600; font-size: 15px; }
+
+.prove { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; border-radius: 22px; overflow: hidden; background: var(--glass); border: 1px solid var(--glass-b); }
+.prova { padding: 28px 24px; border-right: 1px solid var(--line); }
+.prova:last-child { border-right: 0; }
+.prova b { display: block; font-size: 46px; font-weight: 300; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.prova span { display: block; margin-top: 10px; color: var(--soft); font-size: 15px; line-height: 1.4; }
+.onesto { margin-top: 22px; font-size: 16px; color: var(--muted); max-width: 46em; }
+
+.strada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
+.tappa { padding: 24px; border-radius: 20px; background: rgba(255, 255, 255, .7); border: 1px solid var(--glass-b); }
+.tappa .q { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.tappa .q.si { background: #dff6ea; color: #0f7a4f; } .tappa .q.dopo { background: #efeaff; color: #4528e0; }
+.tappa h3 { font-size: 19px; margin: 12px 0 6px; letter-spacing: -.02em; }
+.tappa p { color: var(--soft); font-size: 15.5px; }
+
+.finale { margin: 30px 0 70px; padding: 56px; border-radius: 28px; background: #0d1b3a; color: #e9ecff; position: relative; overflow: hidden; }
+.finale::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 300px at 85% 10%, rgba(139, 107, 255, .45), transparent 70%), radial-gradient(400px 260px at 10% 100%, rgba(34, 227, 255, .3), transparent 70%); }
+.finale > * { position: relative; }
+.finale h2 { color: #fff; }
+.finale p { margin-top: 14px; color: #b9c0e6; font-size: 18px; max-width: 36em; }
+.finale .cta .btn.pieno { background: #fff; color: var(--ink); } .finale .cta .btn.pieno:hover { background: #c4baff; }
+.finale .cta .btn.vuoto { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .2); }
+.torna { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 40px; padding: 26px 30px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-b); }
+.torna p { color: var(--soft); font-size: 17px; }
+footer { padding: 0 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--soft); }
+
+.entra { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--dolce), transform .9s var(--dolce); }
+.entra.vista { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .entra { opacity: 1; transform: none; transition: none; } .cornice { transform: none; } html { scroll-behavior: auto; } }
+@media (max-width: 900px) {
+  .hero, .duo { grid-template-columns: minmax(0, 1fr); gap: 32px; } .duo.inv > :first-child { order: 0; }
+  .passi, .strada { grid-template-columns: minmax(0, 1fr); } .prove { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prova:nth-child(2) { border-right: 0; } .prova:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .cornice { transform: none; } nav .link a.nasc { display: none; } .finale { padding: 34px 24px; } section { padding: 52px 0; } .hero { padding-top: 34px; }
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="bar">
+  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#22c8e3"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><circle cx="16" cy="16" r="5" fill="url(#lg)"/><circle cx="6" cy="9" r="2.6" fill="#22c8e3"/><circle cx="26" cy="8" r="2.6" fill="#8b6bff"/><circle cx="24" cy="25" r="2.6" fill="#b44dff"/><circle cx="7" cy="24" r="2.6" fill="#4f8bff"/><path d="M8 10l5 4M24 9.5l-5 4M22.5 23.5l-4-4.5M8.5 22.5l4.5-4" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/></svg>Ingenya</a>
+  <div class="link"><a class="nasc" href="#come">Come funziona</a><a class="nasc" href="#prove">Prove</a><a class="nasc" href="../">Chi l'ha creata</a><a class="btn pieno" href="#contatti">Chiedi una demo</a></div>
+</div></div></nav>
+
+<main>
+<div class="wrap hero-wrap">
+  <header class="hero">
+    <div class="entra">
+      <h1>L'IA fatta per la tua azienda, <em>con la tua azienda.</em></h1>
+      <p class="sub">Ingenya legge le note e i documenti che l'azienda ha già e risponde come un collega che è lì da anni. Ogni risposta mostra da dove viene. Gira sui vostri computer: niente cloud, niente abbonamento all'IA.</p>
+      <div class="cta"><a class="btn pieno" href="#contatti">Chiedi una demo</a><a class="btn vuoto" href="#come">Come funziona</a></div>
+      <p class="nota"><b></b>Per ogni impresa e mestiere · dal piccolo ufficio alle aziende più grandi</p>
+    </div>
+    <div class="schermo entra">
+      <div class="cornice" id="cornice">
+        <video src="img/ingenya-demo.mp4" poster="img/poster.jpg" autoplay muted loop playsinline aria-label="Video: Ingenya mostra la mappa 3D delle note, riceve una domanda su una commessa e risponde citando la nota"></video>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section id="come"><div class="wrap">
+  <h2 class="entra">Non serve stravolgere l'azienda. Le basta un cervello.</h2>
+  <p class="intro entra">Niente nuovi gestionali da imparare, niente dati da spostare. Ingenya parte da quello che c'è e si adatta all'ambiente in cui entra.</p>
+  <div class="passi">
+    <div class="passo entra"><div class="n">1</div><h3>Legge quello che avete</h3><p>Procedure, commesse, clienti, fornitori, rapportini: le note dell'azienda in cartelle normali, senza cambiare il vostro modo di scrivere.</p></div>
+    <div class="passo entra"><div class="n">2</div><h3>Risponde come un collega</h3><p>Domande in italiano normale, anche di seguito ("e quella di gennaio?"). Ogni risposta cita la nota da cui viene, con il pezzo evidenziato.</p></div>
+    <div class="passo entra"><div class="n">3</div><h3>Cresce con voi</h3><p>Un nucleo già completo a cui si aggiungono pacchetti di automazione per la gestione interna, uno alla volta, decisi insieme a voi.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="duo">
+    <div class="entra">
+      <h2>Ti puoi fidare, perché la fonte è sempre lì.</h2>
+      <ul class="lista">
+        <li><b>Fonte visibile.</b> Ogni risposta mostra la nota di origine: si controlla in un secondo.</li>
+        <li><b>Numeri controllati.</b> Codici, importi e date vengono verificati sulle note prima di mostrarli. Se un dato manca, lo dice invece di inventarlo.</li>
+        <li><b>Password nascoste.</b> Password e codici riconosciuti vengono oscurati in automatico.</li>
+      </ul>
+    </div>
+    <div class="foto entra"><img src="img/risposta.webp" width="1200" height="750" loading="lazy" alt="Risposta su una commessa con la nota di origine evidenziata"></div>
+  </div>
+  <div class="duo inv">
+    <div class="entra">
+      <h2>Non solo domande: il lavoro di tutti i giorni.</h2>
+      <ul class="lista">
+        <li><b>Progetti</b> con i passi da spuntare, stato e scadenza. Le modifiche finiscono nella nota vera.</li>
+        <li><b>Giornata</b> con le cose di oggi, della settimana e le scadenze in ritardo.</li>
+        <li><b>Archivio e mappa 3D</b> di tutte le note, con la ricerca ovunque (Ctrl K).</li>
+        <li><b>Tema chiaro e scuro</b>, anche da telefono sulla rete dell'ufficio.</li>
+      </ul>
+    </div>
+    <div class="foto entra"><img src="img/scuro.webp" width="1200" height="750" loading="lazy" alt="Pagina Giornata in tema scuro con scadenze e avanzamento dei progetti"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="entra">I documenti restano in azienda.</h2>
+  <p class="intro entra">L'IA gira sui vostri computer. Le note non vanno su server esterni e non c'è un canone mensile per l'IA: meno rischi, meno costi fissi. Si adatta a qualsiasi settore.</p>
+  <div class="settori entra"><span>Produzione</span><span>Servizi</span><span>Studi professionali</span><span>Logistica</span><span>Uffici tecnici</span><span>Impiantistica</span><span>Commercio</span><span>Assistenza clienti</span></div>
+</div></section>
+
+<section id="prove"><div class="wrap">
+  <h2 class="entra">Messo alla prova prima di mostrarlo.</h2>
+  <div class="prove entra">
+    <div class="prova"><b>56/57</b><span>risposte giuste su domande mai viste</span></div>
+    <div class="prova"><b>10.000</b><span>note, con le pagine che si aprono in meno di mezzo secondo</span></div>
+    <div class="prova"><b>20</b><span>persone che scrivono insieme senza perdere dati</span></div>
+    <div class="prova"><b>49</b><span>controlli automatici su tutti i pulsanti</span></div>
+  </div>
+  <p class="onesto entra">Detto chiaro: su 57 domande mai viste ne ha sbagliata una. Per questo la fonte resta sempre sotto gli occhi. Le prove sono state fatte sulla demo, con un'azienda inventata.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="entra">Dove sta andando.</h2>
+  <div class="strada">
+    <div class="tappa entra"><span class="q si">Pronto</span><h3>Il nucleo</h3><p>Domande con fonte, progetti, giornata, archivio, mappa delle note, copie automatiche. Gira su un PC dell'azienda.</p></div>
+    <div class="tappa entra"><span class="q dopo">Prossimo passo</span><h3>Più sedi e più persone</h3><p>Utenti con permessi diversi e uso da più computer, per le aziende più grandi.</p></div>
+    <div class="tappa entra"><span class="q dopo">In arrivo</span><h3>Pacchetti di automazione</h3><p>Moduli per la gestione interna, costruiti insieme alle prime aziende che lo usano.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap" id="contatti">
+  <div class="finale entra">
+    <h2>Vuoi vederlo sulla tua azienda?</h2>
+    <p>Ti mostro Ingenya su un caso vostro, con documenti di esempio o con i vostri, direttamente sul vostro PC.</p>
+    <div class="cta"><a class="btn pieno" href="mailto:vacchiniandrea2001@gmail.com?subject=Demo%20Ingenya">Scrivimi una mail</a><a class="btn vuoto" href="https://wa.me/393312510052?text=Ciao%20Andrea%2C%20vorrei%20vedere%20Ingenya" target="_blank" rel="noopener">WhatsApp</a><a class="btn vuoto" href="https://www.linkedin.com/in/andrea-vacchini-it" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="torna entra"><p>Ingenya è uno dei progetti di Andrea Vacchini, AI Automation Engineer a Milano.</p><a class="btn pieno" href="../">Vai al portfolio di Andrea <span aria-hidden="true">→</span></a></div>
+  <footer><span>Ingenya · creata da <a href="../">Andrea Vacchini</a> · 2026</span><span>Le immagini mostrano un'azienda inventata. Il programma è vero.</span></footer>
+</div>
+</main>
+
+<script>
+(() => {
+  const quiete = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.entra').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+  const c = document.getElementById('cornice');
+  if (!quiete && matchMedia('(hover: hover)').matches && innerWidth > 900) addEventListener('pointermove', (e) => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    c.style.transform = `rotateY(${(-7 + x * 7).toFixed(2)}deg) rotateX(${(4 - y * 5).toFixed(2)}deg)`;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
