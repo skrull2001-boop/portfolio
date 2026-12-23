@@ -292,7 +292,7 @@
     const prev = wins[i - 1];
     const second = !!prev && Math.abs(prev.offsetTop - w.offsetTop) < 4;
     gsap.fromTo(w, { rotateX: second ? 9 : 13, y: second ? 44 : 72, z: second ? -100 : -160, opacity: 0, transformPerspective: 1400, transformOrigin: '50% 100%' },
-      { rotateX: 0, y: 0, z: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: w, start: second ? 'top 98%' : 'top 100%', end: second ? 'center 90%' : 'center 92%', scrub: true } });
+      { rotateX: 0, y: 0, z: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: w, start: second ? 'top 98%' : 'top 100%', end: () => 'top+=' + Math.min(w.offsetHeight / 2, 260) + (second ? ' 90%' : ' 92%'), scrub: true } });
     const b = $('.wn-body', w); b.style.setProperty('--fd', (8 + (i * 1.7) % 4).toFixed(1) + 's'); b.style.setProperty('--fdl', (-i * 1.3).toFixed(1) + 's');
   });
   /* parallasse leggera delle finestre rispetto allo sfondo (solo desktop): proprietà translate, indipendente dalle altre trasformazioni */
