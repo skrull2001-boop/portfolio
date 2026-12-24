@@ -1,228 +1,126 @@
-<!DOCTYPE html>
-<!-- Ingenya · Copyright (c) 2026 Andrea Vacchini. All rights reserved. -->
-<html lang="it">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ingenya · L'IA fatta per la tua azienda, con la tua azienda</title>
-<meta name="description" content="Ingenya è un assistente IA che risponde con i documenti della tua azienda e mostra sempre la fonte. Gira sui vostri computer, senza cloud e senza abbonamento all'IA. Per ogni settore.">
-<meta property="og:title" content="Ingenya · L'IA fatta per la tua azienda, con la tua azienda">
-<meta property="og:description" content="Risponde con i documenti che l'azienda ha già, mostra sempre la fonte e gira sui vostri computer. Per ogni impresa e mestiere.">
-<meta property="og:image" content="https://skrull2001-boop.github.io/portfolio/ingenya/img/poster.jpg">
-<meta property="og:url" content="https://skrull2001-boop.github.io/portfolio/ingenya/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e6ecfb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%236b4dff'/%3E%3Ccircle cx='6' cy='9' r='3' fill='%2322c8e3'/%3E%3Ccircle cx='26' cy='8' r='3' fill='%238b6bff'/%3E%3Ccircle cx='24' cy='25' r='3' fill='%23b44dff'/%3E%3Ccircle cx='7' cy='24' r='3' fill='%234f8bff'/%3E%3C/svg%3E">
-<link rel="canonical" href="https://skrull2001-boop.github.io/portfolio/ingenya/">
-<link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <style>
-@font-face { font-family: H; src: url(hanken.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
-:root { --ink: #0d1b3a; --soft: #3d4c70; --muted: #5d6b8c; --line: rgba(13, 27, 58, .09); --ciano: #0aa6c4; --viola: #6b4dff; --rosa: #b44dff;
-  --glass: rgba(255, 255, 255, .55); --glass-b: rgba(255, 255, 255, .9); --ombra: 0 30px 60px -34px rgba(60, 50, 160, .5); --dolce: cubic-bezier(.22, 1, .36, 1); }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-color: rgba(107, 77, 255, .35) transparent; }
-body { margin: 0; font: 400 17px/1.6 H, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: linear-gradient(125deg, #d6f6f3 0%, #dcecff 38%, #e8e2ff 70%, #f6e6f6 100%) fixed; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(40vw 34vw at 80% 18%, rgba(139, 107, 255, .2), transparent 70%), radial-gradient(34vw 30vw at 15% 80%, rgba(34, 227, 255, .18), transparent 70%); }
-::selection { background: rgba(107, 77, 255, .22); }
-a { color: var(--viola); text-underline-offset: .2em; }
-:focus-visible { outline: 2px solid var(--viola); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3, p { margin: 0; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
-
-nav { position: sticky; top: 0; z-index: 10; padding: 12px 0; }
-nav .bar { display: flex; align-items: center; gap: 18px; padding: 10px 12px 10px 20px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(18px); box-shadow: 0 10px 30px -22px rgba(60, 50, 160, .5); }
-.logo { font-weight: 800; font-size: 20px; letter-spacing: -.03em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 9px; }
-.logo svg { width: 26px; height: 26px; }
-nav .link { margin-left: auto; display: flex; gap: 6px; align-items: center; }
-nav .link a { color: var(--soft); text-decoration: none; font-weight: 550; font-size: 15px; padding: 8px 12px; border-radius: 10px; transition: background .2s, color .2s; }
-nav .link a:hover { background: rgba(255, 255, 255, .7); color: var(--ink); }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 14px; font-weight: 650; font-size: 16px; text-decoration: none; border: 0; cursor: pointer; transition: transform .25s var(--dolce), box-shadow .25s, background .2s; }
-.btn.pieno { background: var(--ink); color: #fff; box-shadow: 0 12px 26px -14px rgba(13, 27, 58, .8); }
-.btn.pieno:hover { background: var(--viola); transform: translateY(-2px); }
-.btn.vuoto { background: rgba(255, 255, 255, .75); color: var(--ink); border: 1px solid var(--glass-b); }
-.btn.vuoto:hover { background: #fff; transform: translateY(-2px); }
-nav .link a.btn.pieno { color: #fff; padding: 9px 16px; font-size: 15px; }
-nav .link a.btn.pieno:hover { background: var(--viola); }
-
-.hero { padding: 56px 0 40px; display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: 44px; align-items: center; }
-.hero-wrap { max-width: 1360px; }
-h1 { font-size: clamp(42px, 5vw, 70px); line-height: .98; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
-h1 em { font-style: normal; background: linear-gradient(90deg, var(--ciano), var(--viola) 60%, var(--rosa)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero p.sub { margin-top: 22px; font-size: 19px; color: var(--soft); max-width: 34em; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.nota { margin-top: 18px; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.nota b { width: 8px; height: 8px; border-radius: 50%; background: #18c38a; box-shadow: 0 0 0 4px rgba(24, 195, 138, .2); flex: none; }
-.schermo { position: relative; perspective: 1400px; }
-.cornice { border-radius: 22px; padding: 10px; background: rgba(255, 255, 255, .5); border: 1px solid var(--glass-b); box-shadow: 0 40px 80px -40px rgba(60, 50, 160, .6); transform: rotateY(-7deg) rotateX(4deg); transform-style: preserve-3d; transition: transform .8s var(--dolce); }
-.cornice video { display: block; width: 100%; height: auto; border-radius: 14px; background: #eef1fb; }
-
-section { padding: 72px 0; }
-h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; letter-spacing: -.035em; font-weight: 780; text-wrap: balance; max-width: 18em; }
-.intro { margin-top: 16px; font-size: 18px; color: var(--soft); max-width: 40em; }
-.passi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
-.passo { padding: 26px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-b); backdrop-filter: blur(12px); }
-.passo .n { font-size: 44px; font-weight: 300; letter-spacing: -.05em; line-height: 1; color: var(--viola); }
-.passo h3 { font-size: 20px; margin: 14px 0 8px; letter-spacing: -.02em; }
-.passo p { color: var(--soft); font-size: 16px; }
-
-.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.duo + .duo { margin-top: 72px; }
-.duo.inv > :first-child { order: 2; }
-.lista { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
-.lista li { position: relative; padding-left: 28px; color: var(--soft); }
-.lista li::before { content: ""; position: absolute; left: 0; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, #22e3ff, #8b6bff); box-shadow: 0 0 0 4px rgba(139, 107, 255, .14); }
-.lista b { color: var(--ink); font-weight: 650; }
-.foto { border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-b); box-shadow: var(--ombra); transition: transform .6s var(--dolce), box-shadow .6s var(--dolce); }
-.foto img { display: block; width: 100%; height: auto; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .foto:hover { transform: perspective(1000px) translateY(-4px) rotateX(1.5deg); box-shadow: 0 44px 80px -40px rgba(60, 50, 160, .65); } }
-
-.settori { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.settori span { padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .75); border: 1px solid var(--glass-b); font-weight: 600; font-size: 15px; }
-
-.prove { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; border-radius: 22px; overflow: hidden; background: var(--glass); border: 1px solid var(--glass-b); }
-.prova { padding: 28px 24px; border-right: 1px solid var(--line); }
-.prova:last-child { border-right: 0; }
-.prova b { display: block; font-size: 46px; font-weight: 300; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
-.prova span { display: block; margin-top: 10px; color: var(--soft); font-size: 15px; line-height: 1.4; }
-.onesto { margin-top: 22px; font-size: 16px; color: var(--muted); max-width: 46em; }
-
-.strada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 36px; }
-.tappa { padding: 24px; border-radius: 20px; background: rgba(255, 255, 255, .7); border: 1px solid var(--glass-b); }
-.tappa .q { display: inline-block; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-.tappa .q.si { background: #dff6ea; color: #0f7a4f; } .tappa .q.dopo { background: #efeaff; color: #4528e0; }
-.tappa h3 { font-size: 19px; margin: 12px 0 6px; letter-spacing: -.02em; }
-.tappa p { color: var(--soft); font-size: 15.5px; }
-
-.finale { margin: 30px 0 70px; padding: 56px; border-radius: 28px; background: #0d1b3a; color: #e9ecff; position: relative; overflow: hidden; }
-.finale::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 300px at 85% 10%, rgba(139, 107, 255, .45), transparent 70%), radial-gradient(400px 260px at 10% 100%, rgba(34, 227, 255, .3), transparent 70%); }
-.finale > * { position: relative; }
-.finale h2 { color: #fff; }
-.finale p { margin-top: 14px; color: #b9c0e6; font-size: 18px; max-width: 36em; }
-.finale .cta .btn.pieno { background: #fff; color: var(--ink); } .finale .cta .btn.pieno:hover { background: #c4baff; }
-.finale .cta .btn.vuoto { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .2); }
-.torna { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 40px; padding: 26px 30px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-b); }
-.torna p { color: var(--soft); font-size: 17px; }
-footer { padding: 0 0 40px; color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-footer a { color: var(--soft); }
-
-.entra { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--dolce), transform .9s var(--dolce); }
-.entra.vista { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .entra { opacity: 1; transform: none; transition: none; } .cornice { transform: none; } html { scroll-behavior: auto; } }
-@media (max-width: 900px) {
-  .hero, .duo { grid-template-columns: minmax(0, 1fr); gap: 32px; } .duo.inv > :first-child { order: 0; }
-  .passi, .strada { grid-template-columns: minmax(0, 1fr); } .prove { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prova:nth-child(2) { border-right: 0; } .prova:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-  .cornice { transform: none; } nav .link a.nasc { display: none; } .finale { padding: 34px 24px; } section { padding: 52px 0; } .hero { padding-top: 34px; }
-}
+  :root { --bg: #f5f7ff; --ink: #0c1230; --mute: #4b5375; --line: rgba(12,18,48,.09); --vio: #6d28d9; --ind: #4338ca; --cy: #0891b2; --pk: #c026d3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); } body { background: transparent; color: var(--ink); font-family: Inter, system-ui, sans-serif; overflow-x: clip; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: -2; background: radial-gradient(60% 50% at 80% 10%, rgba(99,102,241,.13), transparent 70%), radial-gradient(50% 45% at 10% 90%, rgba(6,182,212,.12), transparent 70%), radial-gradient(40% 40% at 50% 50%, rgba(217,70,239,.06), transparent 70%); }
+  #bc { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 18px 5vw; background: rgba(245,247,255,.7); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .nav .lg { font: 800 20px Sora; letter-spacing: -.02em; } .nav .lg i { font-style: normal; background: linear-gradient(90deg, var(--cy), var(--vio), var(--pk)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nav a { color: var(--ink); text-decoration: none; font: 600 14px Inter; margin-left: 24px; opacity: .75; } .nav a.cta { opacity: 1; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; }
+  section { position: relative; padding: 14vh 7vw; }
+  .eyebrow { font: 700 12px Sora; letter-spacing: .28em; text-transform: uppercase; color: var(--vio); margin-bottom: 18px; }
+  h1, h2, h3 { font-family: Sora, sans-serif; letter-spacing: -.03em; line-height: 1.02; }
+  h1 { font-size: clamp(52px, 7.2vw, 124px); font-weight: 800; } h2 { font-size: clamp(36px, 4.4vw, 72px); font-weight: 800; max-width: 900px; }
+  em { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; background: linear-gradient(90deg, var(--cy), var(--vio), var(--pk)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .lead { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.65; color: var(--mute); max-width: 600px; margin-top: 22px; }
+  .btns { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; font: 700 15px Sora; text-decoration: none; background: var(--ink); color: #fff; box-shadow: 0 14px 40px -14px rgba(67,56,202,.6); transition: transform .3s; }
+  .btn.g { background: rgba(255,255,255,.7); color: var(--ink); border: 1px solid var(--line); box-shadow: none; backdrop-filter: blur(10px); } .btn:hover { transform: translateY(-2px); }
+  .card { background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 22px; padding: 28px; backdrop-filter: blur(14px); box-shadow: 0 20px 50px -30px rgba(30,27,75,.35); }
+  .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: 60vw; padding-top: 18vh; }
+  .badge { display: inline-flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid var(--line); font: 600 13px Inter; color: var(--mute); width: fit-content; margin-bottom: 24px; } .badge b { color: var(--vio); }
+  .grid3, .steps, .feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; max-width: 1200px; }
+  .card h3 { font-size: 22px; margin-top: 14px; } .card p { color: var(--mute); line-height: 1.6; margin-top: 10px; font-size: 15px; }
+  .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(135deg, rgba(6,182,212,.18), rgba(109,40,217,.18)); }
+  .steps { counter-reset: s; } .steps .card::before { counter-increment: s; content: '0' counter(s); font: 800 60px Sora; color: transparent; -webkit-text-stroke: 1.5px rgba(109,40,217,.35); display: block; }
+  .demo { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 4vw; align-items: center; min-height: 100vh; }
+  .q { width: 100%; text-align: left; padding: 15px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.85); color: var(--ink); font: 500 15px Inter; cursor: pointer; margin-top: 10px; transition: border-color .3s, transform .3s, box-shadow .3s; }
+  .q:hover, .q.on { border-color: var(--vio); transform: translateX(6px); box-shadow: 0 10px 30px -18px rgba(109,40,217,.6); } .q small { color: var(--mute); }
+  .ans { margin-top: 18px; display: none; } .ans .who { font: 700 12px Sora; letter-spacing: .2em; color: var(--vio); margin-bottom: 10px; }
+  .ans p { line-height: 1.65; font-size: 16px; color: var(--ink); margin-top: 0; } .ans mark { background: rgba(217,70,239,.14); color: #86198f; border-radius: 4px; padding: 0 .15em; }
+  .src { margin-top: 14px; display: none; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 10px; background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.35); color: #0e7490; font: 600 13px Inter; width: fit-content; }
+  .think { color: var(--mute); font-size: 14px; } .think i { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--vio); animation: bb 1s infinite; } .think i:nth-child(2){animation-delay:.15s} .think i:nth-child(3){animation-delay:.3s}
+  @keyframes bb { 50% { transform: translateY(-5px); opacity: .4; } }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; max-width: 1200px; }
+  .checks { list-style: none; } .checks li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; gap: 12px; font-size: 16px; } .checks li:last-child { border: 0; } .checks li::before { content: '✓'; color: var(--cy); font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; max-width: 900px; } .chips span { padding: 12px 18px; border-radius: 999px; background: rgba(255,255,255,.85); border: 1px solid var(--line); font: 600 15px Inter; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 50px; max-width: 1200px; }
+  .nums .card b { display: block; font: 800 clamp(38px, 3.6vw, 58px) Sora; background: linear-gradient(90deg, var(--ind), var(--pk)); -webkit-background-clip: text; background-clip: text; color: transparent; } .nums .card span { color: var(--mute); font-size: 14px; }
+  .faq { max-width: 900px; margin-top: 40px; } .faq details { border-bottom: 1px solid var(--line); padding: 22px 0; } .faq summary { font: 700 19px Sora; cursor: pointer; list-style: none; display: flex; justify-content: space-between; } .faq summary::after { content: '+'; color: var(--vio); } .faq details[open] summary::after { content: '–'; }
+  .faq p { color: var(--mute); line-height: 1.65; margin-top: 12px; }
+  .end { text-align: center; min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; } .end .lead, .end h2 { margin-inline: auto; }
+  .back { position: fixed; left: 5vw; top: 84px; z-index: 19; font: 700 12px Sora; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+  footer { padding: 40px 7vw; border-top: 1px solid var(--line); color: var(--mute); font-size: 14px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; } .w > span { display: inline-block; }
+  @media (max-width: 900px) { #bc { opacity: .28; } .hero { max-width: 100%; } .grid3, .steps, .feat, .split, .demo { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr 1fr; } .nav a:not(.cta) { display: none; } section { padding: 11vh 6vw; } }
 </style>
-</head>
-<body>
-<nav><div class="wrap"><div class="bar">
-  <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#22c8e3"/><stop offset="1" stop-color="#8b6bff"/></linearGradient></defs><circle cx="16" cy="16" r="5" fill="url(#lg)"/><circle cx="6" cy="9" r="2.6" fill="#22c8e3"/><circle cx="26" cy="8" r="2.6" fill="#8b6bff"/><circle cx="24" cy="25" r="2.6" fill="#b44dff"/><circle cx="7" cy="24" r="2.6" fill="#4f8bff"/><path d="M8 10l5 4M24 9.5l-5 4M22.5 23.5l-4-4.5M8.5 22.5l4.5-4" stroke="url(#lg)" stroke-width="1.6" stroke-linecap="round"/></svg>Ingenya</a>
-  <div class="link"><a class="nasc" href="#come">Come funziona</a><a class="nasc" href="#prove">Prove</a><a class="nasc" href="../">Chi l'ha creata</a><a class="btn pieno" href="#contatti">Chiedi una demo</a></div>
-</div></div></nav>
-
+</head><body>
+<canvas id="bc"></canvas>
+<a class="back" href="../#tun">← Tutti i progetti</a>
+<nav class="nav"><span class="lg">Inge<i>nya</i></span><span><a href="#come">Come funziona</a><a href="#demo">Demo</a><a href="#funzioni">Funzioni</a><a href="#pensa">Come pensa</a><a href="#faq">Domande</a><a class="cta" href="#end">Chiedi una demo</a></span></nav>
 <main>
-<div class="wrap hero-wrap">
-  <header class="hero">
-    <div class="entra">
-      <h1>L'IA fatta per la tua azienda, <em>con la tua azienda.</em></h1>
-      <p class="sub">Ingenya legge le note e i documenti che l'azienda ha già e risponde come un collega che è lì da anni. Ogni risposta mostra da dove viene. Gira sui vostri computer: niente cloud, niente abbonamento all'IA.</p>
-      <div class="cta"><a class="btn pieno" href="#contatti">Chiedi una demo</a><a class="btn vuoto" href="#come">Come funziona</a></div>
-      <p class="nota"><b></b>Per ogni impresa e mestiere · dal piccolo ufficio alle aziende più grandi</p>
-    </div>
-    <div class="schermo entra">
-      <div class="cornice" id="cornice">
-        <video src="img/ingenya-demo.mp4" poster="img/poster.jpg" autoplay muted loop playsinline aria-label="Video: Ingenya mostra la mappa 3D delle note, riceve una domanda su una commessa e risponde citando la nota"></video>
-      </div>
-    </div>
-  </header>
-</div>
-
-<section id="come"><div class="wrap">
-  <h2 class="entra">Non serve stravolgere l'azienda. Le basta un cervello.</h2>
-  <p class="intro entra">Niente nuovi gestionali da imparare, niente dati da spostare. Ingenya parte da quello che c'è e si adatta all'ambiente in cui entra.</p>
-  <div class="passi">
-    <div class="passo entra"><div class="n">1</div><h3>Legge quello che avete</h3><p>Procedure, commesse, clienti, fornitori, rapportini: le note dell'azienda in cartelle normali, senza cambiare il vostro modo di scrivere.</p></div>
-    <div class="passo entra"><div class="n">2</div><h3>Risponde come un collega</h3><p>Domande in italiano normale, anche di seguito ("e quella di gennaio?"). Ogni risposta cita la nota da cui viene, con il pezzo evidenziato.</p></div>
-    <div class="passo entra"><div class="n">3</div><h3>Cresce con voi</h3><p>Un nucleo già completo a cui si aggiungono pacchetti di automazione per la gestione interna, uno alla volta, decisi insieme a voi.</p></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="duo">
-    <div class="entra">
-      <h2>Ti puoi fidare, perché la fonte è sempre lì.</h2>
-      <ul class="lista">
-        <li><b>Fonte visibile.</b> Ogni risposta mostra la nota di origine: si controlla in un secondo.</li>
-        <li><b>Numeri controllati.</b> Codici, importi e date vengono verificati sulle note prima di mostrarli. Se un dato manca, lo dice invece di inventarlo.</li>
-        <li><b>Password nascoste.</b> Password e codici riconosciuti vengono oscurati in automatico.</li>
-      </ul>
-    </div>
-    <div class="foto entra"><img src="img/risposta.webp" width="1200" height="750" loading="lazy" alt="Risposta su una commessa con la nota di origine evidenziata"></div>
-  </div>
-  <div class="duo inv">
-    <div class="entra">
-      <h2>Non solo domande: il lavoro di tutti i giorni.</h2>
-      <ul class="lista">
-        <li><b>Progetti</b> con i passi da spuntare, stato e scadenza. Le modifiche finiscono nella nota vera.</li>
-        <li><b>Giornata</b> con le cose di oggi, della settimana e le scadenze in ritardo.</li>
-        <li><b>Archivio e mappa 3D</b> di tutte le note, con la ricerca ovunque (Ctrl K).</li>
-        <li><b>Tema chiaro e scuro</b>, anche da telefono sulla rete dell'ufficio.</li>
-      </ul>
-    </div>
-    <div class="foto entra"><img src="img/scuro.webp" width="1200" height="750" loading="lazy" alt="Pagina Giornata in tema scuro con scadenze e avanzamento dei progetti"></div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2 class="entra">I documenti restano in azienda.</h2>
-  <p class="intro entra">L'IA gira sui vostri computer. Le note non vanno su server esterni e non c'è un canone mensile per l'IA: meno rischi, meno costi fissi. Si adatta a qualsiasi settore.</p>
-  <div class="settori entra"><span>Produzione</span><span>Servizi</span><span>Studi professionali</span><span>Logistica</span><span>Uffici tecnici</span><span>Impiantistica</span><span>Commercio</span><span>Assistenza clienti</span></div>
-</div></section>
-
-<section id="prove"><div class="wrap">
-  <h2 class="entra">Messo alla prova prima di mostrarlo.</h2>
-  <div class="prove entra">
-    <div class="prova"><b>56/57</b><span>risposte giuste su domande mai viste</span></div>
-    <div class="prova"><b>10.000</b><span>note, con le pagine che si aprono in meno di mezzo secondo</span></div>
-    <div class="prova"><b>20</b><span>persone che scrivono insieme senza perdere dati</span></div>
-    <div class="prova"><b>49</b><span>controlli automatici su tutti i pulsanti</span></div>
-  </div>
-  <p class="onesto entra">Detto chiaro: su 57 domande mai viste ne ha sbagliata una. Per questo la fonte resta sempre sotto gli occhi. Le prove sono state fatte sulla demo, con un'azienda inventata.</p>
-</div></section>
-
-<section><div class="wrap">
-  <h2 class="entra">Dove sta andando.</h2>
-  <div class="strada">
-    <div class="tappa entra"><span class="q si">Pronto</span><h3>Il nucleo</h3><p>Domande con fonte, progetti, giornata, archivio, mappa delle note, copie automatiche. Gira su un PC dell'azienda.</p></div>
-    <div class="tappa entra"><span class="q dopo">Prossimo passo</span><h3>Più sedi e più persone</h3><p>Utenti con permessi diversi e uso da più computer, per le aziende più grandi.</p></div>
-    <div class="tappa entra"><span class="q dopo">In arrivo</span><h3>Pacchetti di automazione</h3><p>Moduli per la gestione interna, costruiti insieme alle prime aziende che lo usano.</p></div>
-  </div>
-</div></section>
-
-<div class="wrap" id="contatti">
-  <div class="finale entra">
-    <h2>Vuoi vederlo sulla tua azienda?</h2>
-    <p>Ti mostro Ingenya su un caso vostro, con documenti di esempio o con i vostri, direttamente sul vostro PC.</p>
-    <div class="cta"><a class="btn pieno" href="mailto:vacchiniandrea2001@gmail.com?subject=Demo%20Ingenya">Scrivimi una mail</a><a class="btn vuoto" href="https://wa.me/393312510052?text=Ciao%20Andrea%2C%20vorrei%20vedere%20Ingenya" target="_blank" rel="noopener">WhatsApp</a><a class="btn vuoto" href="https://www.linkedin.com/in/andrea-vacchini-it" target="_blank" rel="noopener">LinkedIn</a></div>
-  </div>
-  <div class="torna entra"><p>Ingenya è uno dei progetti di Andrea Vacchini, AI Automation Engineer a Milano.</p><a class="btn pieno" href="../">Vai al portfolio di Andrea <span aria-hidden="true">→</span></a></div>
-  <footer><span>Ingenya · creata da <a href="../">Andrea Vacchini</a> · 2026</span><span>Le immagini mostrano un'azienda inventata. Il programma è vero.</span></footer>
-</div>
+  <section class="hero" id="hero"><span class="badge"><b>●</b> IA locale · i documenti non escono dall'azienda</span><h1 data-reveal>L'IA fatta per la tua azienda</h1><p class="lead">Ingenya legge le note e i documenti che avete già e risponde alle domande come un collega che è lì da anni. Ogni risposta mostra la fonte, con il pezzo evidenziato.</p><div class="btns"><a class="btn" href="#demo">Provala qui sotto</a><a class="btn g" href="#come">Come funziona</a></div></section>
+  <section id="problema"><p class="eyebrow">Il problema</p><h2 data-reveal>Le risposte ci sono già. Solo che nessuno le trova.</h2>
+    <div class="grid3"><div class="card rv"><div class="ico">📂</div><h3>Sparse ovunque</h3><p>Procedure, commesse, email e verbali in cartelle diverse: per una risposta si apre tutto.</p></div><div class="card rv"><div class="ico">🧑‍💼</div><h3>Nella testa di pochi</h3><p>Chi sa le cose viene interrotto di continuo. Quando è in ferie, si ferma tutto.</p></div><div class="card rv"><div class="ico">⏳</div><h3>Ore perse</h3><p>Cercare una scadenza o un dettaglio di un cliente costa tempo ogni giorno, a ogni persona.</p></div></div></section>
+  <section id="come"><p class="eyebrow">Come funziona</p><h2 data-reveal>Tre passi, niente da stravolgere</h2>
+    <div class="steps"><div class="card rv"><h3>Parte da quello che c'è</h3><p>Note, cartelle e file di testo dell'azienda. Non serve cambiare il modo in cui lavorate.</p></div><div class="card rv"><h3>Fai la domanda</h3><p>Con le tue parole, come la faresti a un collega. Cerca per significato e per parole.</p></div><div class="card rv"><h3>Risposta con la fonte</h3><p>Accanto c'è la nota da cui viene, con il pezzo evidenziato. Se un dato manca, lo dice.</p></div></div></section>
+  <section class="demo" id="demo"><div><p class="eyebrow">Prova tu</p><h2 data-reveal>Fai una domanda all'azienda</h2><p class="lead">Guarda il cervello sullo sfondo: alla domanda partono scariche tra le note collegate.</p>
+      <button class="q" data-real="1">Cosa manca per chiudere la commessa Villa Morandi?</button>
+      <button class="q" data-real="0">Quali scadenze abbiamo in ritardo? <small>· nella demo dal vivo</small></button>
+      <button class="q" data-real="0">Quale fattura del fornitore va contestata? <small>· nella demo dal vivo</small></button>
+      <div class="ans card" id="ans"><div class="who">INGENYA</div><p id="txt"></p><div class="src" id="src">📄 Commessa Villa Morandi · riga evidenziata</div></div></div><div></div></section>
+  <section id="funzioni"><p class="eyebrow">Cosa c'è dentro</p><h2 data-reveal>Un nucleo già completo</h2>
+    <div class="feat"><div class="card rv"><div class="ico">💬</div><h3>Domande con la fonte</h3><p>Ogni risposta cita la nota e il pezzo da cui viene.</p></div><div class="card rv"><div class="ico">🔢</div><h3>Numeri controllati</h3><p>Numeri e codici vengono verificati sulle note prima di mostrarli.</p></div><div class="card rv"><div class="ico">✅</div><h3>Progetti e passi</h3><p>Progetti con passi da spuntare e avanzamento sempre visibile.</p></div><div class="card rv"><div class="ico">📅</div><h3>Giornata e scadenze</h3><p>Cosa scade oggi, cosa è in ritardo, cosa c'è da fare.</p></div><div class="card rv"><div class="ico">🗺️</div><h3>Mappa delle note</h3><p>Tutte le note collegate in una mappa che si accende mentre cerca.</p></div><div class="card rv"><div class="ico">🔒</div><h3>Password nascoste</h3><p>Password e codici riconosciuti vengono nascosti in automatico nelle risposte.</p></div></div></section>
+  <section id="pensa" style="min-height:150vh"><div style="position:sticky;top:22vh;max-width:420px"><p class="eyebrow">Come pensa</p><h2 data-reveal>Le note parlano tra loro</h2><p class="lead">Ogni nota è un neurone. Quando fai una domanda, le informazioni corrono da una parte all'altra del cervello dell'azienda e si incontrano nella risposta.</p>
+    <ul class="checks card" style="margin-top:26px"><li>Collegamenti per cliente, progetto e cartella</li><li>Ricerca per significato e per parole</li><li>La risposta tiene traccia di ogni fonte</li></ul></div></section>
+  <section id="privacy"><div class="split"><div><p class="eyebrow">Privacy</p><h2 data-reveal>Gira sui vostri computer</h2><p class="lead">L'intelligenza artificiale lavora in azienda. I documenti non vanno su server esterni e non c'è un abbonamento a un servizio di IA da pagare ogni mese.</p></div>
+    <ul class="checks card"><li>I documenti restano in azienda</li><li>Nessun abbonamento all'IA</li><li>Funziona anche senza internet</li><li>Copia giornaliera delle note</li><li>Password e codici nascosti nelle risposte</li></ul></div></section>
+  <section id="settori"><p class="eyebrow">Per chi</p><h2 data-reveal>Si adatta a ogni impresa</h2><p class="lead">Dal piccolo ufficio alle aziende più grandi. Il prossimo passo sono più sedi e utenti con permessi diversi.</p>
+    <div class="chips"><span>Produzione</span><span>Servizi</span><span>Studi professionali</span><span>Logistica</span><span>Uffici tecnici</span><span>Impiantistica</span><span>Assistenza clienti</span><span>Amministrazione</span></div></section>
+  <section id="prove"><p class="eyebrow">Le prove</p><h2 data-reveal>Numeri veri, non promesse</h2>
+    <div class="nums"><div class="card rv"><b data-to="56">0</b><span>risposte giuste su 57 domande mai viste</span></div><div class="card rv"><b data-to="10000">0</b><span>note lette nella prova</span></div><div class="card rv"><b data-to="20">0</b><span>persone che scrivono insieme senza perdere dati</span></div><div class="card rv"><b>&lt;0,5 s</b><span>per aprire giornata, archivio e ricerca</span></div></div></section>
+  <section id="faq"><p class="eyebrow">Domande frequenti</p><h2 data-reveal>Quello che ci chiedono</h2>
+    <div class="faq"><details><summary>Serve internet?</summary><p>No. Il modello di IA gira sui computer dell'azienda, quindi Ingenya funziona anche offline e i documenti non escono.</p></details>
+      <details><summary>Che computer serve?</summary><p>È stata provata su un PC con scheda video da 8 GB. Per installazioni con più persone valutiamo insieme la macchina giusta.</p></details>
+      <details><summary>Quanto ci mette a imparare le nostre note?</summary><p>Dipende da quante sono: nella prova la prima lettura di 10.000 note ha richiesto circa 11 minuti, poi le pagine si aprono in meno di mezzo secondo.</p></details>
+      <details><summary>E se sbaglia?</summary><p>Accanto a ogni risposta c'è sempre la fonte, da controllare in un secondo. Su 57 domande mai viste ne ha sbagliata una, ed è per questo che la fonte resta sotto gli occhi.</p></details></div></section>
+  <section class="end" id="end"><p class="eyebrow">Proviamola sui tuoi documenti</p><h2 data-reveal>Bastano 15 minuti per vederla lavorare</h2><p class="lead">Ti mostro Ingenya su un'azienda di prova e capiamo insieme se fa al caso vostro.</p><div class="btns" style="justify-content:center"><a class="btn" href="https://www.linkedin.com/in/andrea-vacchini-it">Scrivimi su LinkedIn</a><a class="btn g" href="mailto:vacchiniandrea2001@gmail.com">vacchiniandrea2001@gmail.com</a></div></section>
 </main>
-
-<script>
-(() => {
-  const quiete = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.entra').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
-  const c = document.getElementById('cornice');
-  if (!quiete && matchMedia('(hover: hover)').matches && innerWidth > 900) addEventListener('pointermove', (e) => {
-    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-    c.style.transform = `rotateY(${(-7 + x * 7).toFixed(2)}deg) rotateX(${(4 - y * 5).toFixed(2)}deg)`;
-  }, { passive: true });
-})();
+<footer><span>Ingenya · Andrea Vacchini</span><span>L'IA fatta per la tua azienda, con la tua azienda.</span></footer>
+<script type="module">
+import { brain2 } from '../kit/brain2.js';
+import { smoothScroll, revealText } from '../kit/dom.js';
+const { gsap, ScrollTrigger } = window; const $ = id => document.getElementById(id);
+smoothScroll(); revealText();
+gsap.utils.toArray('.rv').forEach((el, i) => gsap.from(el, { y: 40, opacity: 0, duration: .9, ease: 'expo.out', delay: (i % 3) * .08, scrollTrigger: { trigger: el, start: 'top 88%' } }));
+document.querySelectorAll('[data-to]').forEach(el => { const o = { v: 0 }, to = +el.dataset.to; gsap.to(o, { v: to, duration: 2, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' }, onUpdate: () => el.textContent = Math.round(o.v).toLocaleString('it-IT') + (to === 56 ? '/57' : '') }); });
+const br = brain2($('bc'));
+// coreografia: [sezione, x, zoom, yaw, pitch, separazione emisferi]
+const place = [
+  ['#hero', 9, 0, 0, -.1, 0],
+  ['#problema', 11, -.2, .9, .05, 0],
+  ['#come', -10, .1, -1.1, -.25, 0],
+  ['#demo', 10, .2, .3, -.1, 0],
+  ['#funzioni', 0, -.9, .6, .2, 0],         // piccolo e lontano dietro le schede
+  ['#pensa', 8, .45, 0, 1.15, 3.4],        // vista dall'alto: emisferi separati, impulsi sui ponti
+  ['#privacy', 10, -.2, 1.45, .1, 1.4],    // di lato dietro la lista
+  ['#settori', 10, 0, 3.1, -.15, .6],      // gira dietro
+  ['#prove', 0, 1.2, .4, 0, 0],            // zoom dentro i neuroni
+  ['#faq', 11, -.3, -.6, .2, 0],
+  ['#end', 0, -.5, 0, -.1, 1.2],
+];
+place.forEach(([sel, x, f, yw, pt, sp]) => ScrollTrigger.create({ trigger: sel, start: 'top 55%', end: 'bottom 45%', onToggle: st => { if (st.isActive) { br.x = innerWidth < 900 ? 0 : x; br.focus = f; br.yaw = yw; br.pitch = pt; br.sep = sp; } } }));
+br.x = innerWidth < 900 ? 0 : 9;
+const REAL = "Per chiudere la commessa Villa Morandi mancano: <mark>consegna del collettore da 9 vie</mark> (Termofornit, confermata per il 25/12/2026); collegamento elettrico, da fissare con l'elettricista del cliente; <mark>collaudo e prova in pressione a 6 bar</mark>; <mark>dichiarazione di conformità</mark> e fattura di saldo.";
+const LIVE = "Questa te la mostro dal vivo sulla demo, con le note dell'azienda di prova. Scrivimi e la vediamo insieme in 15 minuti.";
+let busy = false;
+document.querySelectorAll('.q').forEach(q => q.addEventListener('click', () => { if (busy) return; busy = true; const real = q.dataset.real === '1';
+  document.querySelectorAll('.q').forEach(x => x.classList.toggle('on', x === q)); $('ans').style.display = 'block'; $('src').style.display = 'none';
+  $('txt').innerHTML = '<span class="think">Leggo le note <i></i><i></i><i></i></span>';
+  br.rate = 4; br.focus = .55; let k = 0; const storm = setInterval(() => { br.fire(16, 24); if (++k > 9) clearInterval(storm); }, 240);
+  setTimeout(() => { br.rate = 1; br.focus = .5; typeOut(real ? REAL : LIVE, real); }, 2600); }));
+function typeOut(html, real) { const plain = html.replace(/<[^>]+>/g, ''); let i = 0; const el = $('txt');
+  const tick = () => { i += 3; if (i >= plain.length) { el.innerHTML = html; if (real) { $('src').style.display = 'inline-flex'; gsap.from('#src', { opacity: 0, y: 8, duration: .4 }); } busy = false; return; } el.textContent = plain.slice(0, i); requestAnimationFrame(tick); }; tick(); }
+addEventListener('resize', () => br.resize());
+let last = performance.now();
+gsap.ticker.add(t => { const now = performance.now(), dt = Math.max(Math.min((now - last) / 1000, .05), 1e-3); last = now; br.update(t, dt); });
+window.__ready = true;
 </script>
-</body>
-</html>
+</body></html>

@@ -1,487 +1,95 @@
-<!DOCTYPE html>
-<!-- Orbita · Copyright (c) 2026 Andrea Vacchini. All rights reserved. -->
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbita · See what fills your disk. Clean it safely.</title>
-<meta name="description" content="Orbita shows what fills your Windows disk in one ring and cleans only what's safe, explaining every item in plain words. Pay once, yours forever.">
-<meta property="og:title" content="Orbita · See what fills your disk. Clean it safely.">
-<meta property="og:description" content="One ring to see your whole disk. Safe items pre-checked, each explained in plain words. Pay once, yours forever.">
-<meta property="og:image" content="https://skrull2001-boop.github.io/portfolio/orbita/img/og.jpg?v=0911">
-<meta property="og:url" content="https://skrull2001-boop.github.io/portfolio/orbita/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#eef1f5">
-<meta http-equiv="Cache-Control" content="no-cache">
-<link rel="icon" href="img/favicon.png">
-<link rel="canonical" href="https://skrull2001-boop.github.io/portfolio/orbita/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Orbita">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Orbita","alternateName":"Orbita Disk Cleaner","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","description":"Disk map and safe cleanup for Windows. Shows what fills the disk in one ring, pre-checks only items that rebuild themselves (browser and app caches, temp files, old update packages, game shader caches) and explains each one in plain words. Files picked by hand go to the Recycle Bin.","url":"https://skrull2001-boop.github.io/portfolio/orbita/","image":"https://skrull2001-boop.github.io/portfolio/orbita/img/og.jpg","screenshot":"https://skrull2001-boop.github.io/portfolio/orbita/img/orbita-light-en.jpg","inLanguage":["en","it","es","pt","de","fr"],"softwareVersion":"0.5.0","downloadUrl":"https://apps.microsoft.com/detail/9MX30RB7P5GT","author":{"@type":"Person","name":"Andrea Vacchini"},"offers":{"@type":"AggregateOffer","name":"Orbita Pro (lifetime license, 1, 3 or 5 PCs)","lowPrice":"9.99","highPrice":"19.99","offerCount":"3","priceCurrency":"EUR","url":"https://skrull2001-boop.github.io/portfolio/orbita/#prezzo"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Orbita safe?","acceptedAnswer":{"@type":"Answer","text":"Orbita only empties folders that programs rebuild by themselves (caches and temporary files). Files you choose by hand go to the Recycle Bin. Before any cleanup you see exactly what will be removed."}},{"@type":"Question","name":"Does Orbita work on Windows 10?","acceptedAnswer":{"@type":"Answer","text":"Yes, Windows 10 and Windows 11, 64-bit."}},{"@type":"Question","name":"Is Orbita a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Orbita Pro is a one-time payment from 9.99 EUR and the license is yours forever. Scanning and the disk map are free."}},{"@type":"Question","name":"Can I use one license on more than one PC?","acceptedAnswer":{"@type":"Answer","text":"Yes. Orbita Pro comes in three one-time plans: Personal 1 PC (9.99 EUR), Home 3 PCs (14.99 EUR) and Family 5 PCs (19.99 EUR)."}},{"@type":"Question","name":"Does Orbita collect my data?","acceptedAnswer":{"@type":"Answer","text":"No. The scan stays on your PC. The license key is verified offline on the PC; no information about your files is sent."}}]}]}</script>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbita · Libera spazio su PC e Android</title>
+<link rel="stylesheet" href="../kit/base.css">
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
 <style>
-:root{
-  --bg:#eef1f5;--bg2:#ffffff;--txt:#0f172a;--t2:#475569;--t3:#8a93a3;--bordo:rgba(15,30,60,.10);
-  --blu:#0067c0;--blu2:#2f8be6;--verde:#0f9d6b;
-  --scuro:#111316;--scuro2:#181b20;--sb:rgba(255,255,255,.08);--st:#eceef2;--st2:#a4abb8;--sblu:#4d8dff;
-  --num:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;
-  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",sans-serif;
-  --mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
-a{color:var(--blu)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(238,241,245,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-nav.ombra{border-bottom-color:var(--bordo)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font:600 15px var(--num);letter-spacing:.34em;text-decoration:none;color:var(--txt)}
-.logo img{width:28px;height:28px}
-nav .sp{flex:1}
-nav a.l{color:var(--t2);text-decoration:none;font-size:14px}
-nav a.l:hover{color:var(--txt)}
-.lang{background:var(--bg2);border:1px solid var(--bordo);color:var(--t2);border-radius:999px;padding:5px 13px;cursor:pointer;font:600 12px var(--font)}
-.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 24px;font:600 15px var(--font);text-decoration:none;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,background .2s}
-.btn.p{color:#fff;background:var(--blu);box-shadow:0 8px 24px rgba(0,103,192,.25)}
-.btn.p:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(0,103,192,.32)}
-.btn.s{color:var(--txt);background:var(--bg2);border:1px solid var(--bordo)}
-.btn.pic{padding:9px 16px;font-size:14px}
-
-/* hero */
-.hero{position:relative;padding:72px 0 0;text-align:center;overflow:hidden}
-.orbite{position:absolute;left:50%;top:-140px;width:1100px;height:1100px;transform:translateX(-50%);pointer-events:none;opacity:.9}
-.orbite ellipse,.orbite circle.g{fill:none;stroke:rgba(0,103,192,.13)}
-.orbite .tr{stroke-dasharray:3 7}
-.orbite .ruota{transform-origin:550px 550px;animation:ruota 120s linear infinite}
-@keyframes ruota{to{transform:rotate(360deg)}}
-.hero>.wrap{position:relative}
-.eti{display:inline-flex;align-items:center;gap:8px;color:var(--blu);background:rgba(0,103,192,.07);border:1px solid rgba(0,103,192,.16);border-radius:999px;padding:5px 14px}
-.eti i{width:7px;height:7px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(15,157,107,.15)}
-.hero h1{font:700 clamp(38px,6.4vw,76px)/1.02 var(--font);letter-spacing:-.035em;margin:22px auto 0;max-width:1040px}
-.hero h1 .blu{color:var(--blu)}
-.hero p.sub{color:var(--t2);font-size:clamp(17px,2.1vw,20px);max-width:680px;margin:22px auto 0}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.nota{color:var(--t3);font-size:13px;margin-top:14px}
-.gratis-hero{display:inline-block;margin-top:22px;font-weight:600;color:var(--verde);background:rgba(15,157,107,.08);border:1px solid rgba(15,157,107,.2);border-radius:999px;padding:8px 18px;font-size:15px}
-
-/* screenshot con interruttore chiaro/scuro */
-.vetrina{margin:56px auto 0;max-width:1120px;position:relative}
-.switch{display:inline-flex;background:var(--bg2);border:1px solid var(--bordo);border-radius:999px;padding:4px;gap:4px;margin-bottom:18px;box-shadow:0 4px 14px rgba(15,30,60,.06)}
-.switch button{border:0;background:transparent;border-radius:999px;padding:7px 16px;font:600 13px var(--font);color:var(--t2);cursor:pointer}
-.switch button.on{background:var(--txt);color:#fff}
-.finestra{border-radius:14px;overflow:hidden;border:1px solid var(--bordo);background:#fff;box-shadow:0 2px 4px rgba(15,30,60,.04),0 40px 100px -20px rgba(15,30,60,.28)}
-.finestra img{display:block;width:100%;height:auto}
-.finestra iframe{display:block;border:0;transform-origin:0 0;background:transparent}
-#vivo{position:relative}
-.vivo-eti{position:absolute;left:50%;top:-16px;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;background:var(--txt);color:#fff;border-radius:999px;padding:7px 16px;font:600 13px var(--font);box-shadow:0 10px 30px rgba(15,30,60,.25);white-space:nowrap}
-.vivo-eti i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:batte 1.4s ease-in-out infinite}
-@keyframes batte{0%{box-shadow:0 0 0 0 rgba(255,77,77,.6)}70%{box-shadow:0 0 0 8px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
-.vetrina .alone{position:absolute;inset:8% 6% -4%;background:radial-gradient(60% 60% at 50% 40%,rgba(0,103,192,.28),transparent 70%);filter:blur(40px);z-index:-1}
-.hero h1 .blu{background:linear-gradient(92deg,#0067c0,#2f8be6 45%,#0f9d6b);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(15,30,60,.3);border-color:rgba(0,103,192,.25)}
-.scura .card:hover{border-color:rgba(77,141,255,.35);box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
-/* 3 passi */
-.passi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.passo{position:relative;background:var(--bg2);border:1px solid var(--bordo);border-radius:20px;padding:30px 26px 26px;overflow:hidden;transition:transform .25s,box-shadow .25s}
-.passo:hover{transform:translateY(-4px);box-shadow:0 20px 50px -20px rgba(15,30,60,.3)}
-.passo b{display:block;font:700 64px/1 var(--num);color:transparent;-webkit-text-stroke:1.5px rgba(0,103,192,.4);margin-bottom:14px}
-.passo h3{margin:0 0 6px;font:600 19px var(--font)}
-.passo p{margin:0;color:var(--t2);font-size:15px}
-.passo::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;border:1px dashed rgba(0,103,192,.2)}
-/* telefono */
-.tel{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.tel h2,.tel .kick,.tel .lead{text-align:left;margin-left:0}
-.tel ul{list-style:none;padding:0;margin:0 0 26px}
-.tel li{padding:8px 0 8px 30px;position:relative;color:var(--st2)}
-.tel li::before{content:"✓";position:absolute;left:4px;color:#34d399;font-weight:700}
-.telefono{justify-self:center;width:250px;height:510px;border-radius:44px;background:linear-gradient(160deg,#1c1d26,#0b0b10);border:1px solid rgba(255,255,255,.1);box-shadow:0 50px 100px -30px rgba(0,0,0,.9),inset 0 0 0 7px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative}
-.telefono::before{content:"";position:absolute;top:18px;width:84px;height:22px;border-radius:12px;background:#000}
-.telefono svg{width:170px;height:170px}
-.telefono .arco{transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}
-.telefono .gb{font:700 34px var(--num);color:#fff}
-.telefono .gbn{color:var(--st2);font-size:13px;margin-top:-12px}
-.store{display:inline-flex;gap:10px;flex-wrap:wrap}
-.store span{border:1px solid var(--sb);border-radius:12px;padding:9px 16px;color:var(--st);font:600 14px var(--font)}
-.store span small{display:block;color:var(--st2);font-weight:400;font-size:11px}
-@media (max-width:760px){.passi{grid-template-columns:1fr}.tel{grid-template-columns:1fr}.telefono{width:220px;height:440px}}
-
-/* sezioni */
-section{padding:96px 0}
-.kick{color:var(--blu);text-align:center;margin-bottom:12px}
-h2{font:700 clamp(28px,3.8vw,44px)/1.1 var(--font);letter-spacing:-.025em;margin:0 0 14px;text-align:center}
-.lead{color:var(--t2);text-align:center;max-width:640px;margin:0 auto 48px;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--bg2);border:1px solid var(--bordo);border-radius:18px;padding:26px;box-shadow:0 1px 2px rgba(15,30,60,.04)}
-.card .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:rgba(0,103,192,.08);color:var(--blu);font-size:19px;font-weight:700}
-.card h3{margin:16px 0 6px;font:600 18px var(--font);letter-spacing:-.01em}
-.card p{margin:0;color:var(--t2);font-size:15px}
-
-.numeri{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--bg2);border:1px solid var(--bordo);border-radius:20px;overflow:hidden}
-.numeri div{padding:34px 26px;text-align:center}
-.numeri div+div{border-left:1px solid var(--bordo)}
-.big{font:600 clamp(42px,5.4vw,60px)/1 var(--num);color:var(--txt);letter-spacing:-.01em}
-.big.v{color:var(--verde)}
-.numeri p{margin:10px 0 0;color:var(--t2);font-size:15px}
-
-/* sezione scura (Grafite) */
-.scura{background:var(--scuro);color:var(--st)}
-.scura .kick{color:var(--sblu)}
-.scura .lead{color:var(--st2)}
-.scura .card{background:var(--scuro2);border-color:var(--sb);box-shadow:none}
-.scura .card p{color:var(--st2)}
-.scura .card .ic{background:rgba(77,141,255,.12);color:var(--sblu)}
-
-/* prezzo */
-.prezzo{max-width:1000px;margin:0 auto}.pacchi{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:center;margin:34px 0 22px}.pacco{position:relative;background:var(--bg2);border:1px solid var(--bordo);border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 14px 40px -24px rgba(15,30,60,.25)}.pacco.top{padding:40px 24px;border:2px solid var(--blu);box-shadow:0 30px 80px -30px rgba(0,103,192,.45)}.pacchi .pacco .badge{background:var(--blu);color:#fff;border:0;padding:6px 14px;border-radius:999px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,103,192,.35);position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap}.pnome{font-weight:700;font-size:17px}.pacco .big{margin:10px 0 2px;font-size:44px}.pacco.top .big{font-size:56px}.perpc{color:var(--verde);font-weight:600;font-size:14px}.chi{color:var(--t2);font-size:14px;min-height:42px;margin:10px 0 18px}.pacco .btn{width:100%;justify-content:center}.prezzo .incluso{max-width:560px;margin:0 auto;padding:24px 30px}.prezzo .incluso ul{margin:14px 0 16px}@media (max-width:760px){.pacchi{grid-template-columns:1fr}.pacco.top{order:-1}}
-.prezzo .card{padding:36px;text-align:center;border-radius:22px;box-shadow:0 30px 80px -30px rgba(15,30,60,.25)}
-.badge{display:inline-block;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--verde);background:rgba(15,157,107,.1);border-radius:999px;padding:5px 12px}
-.prezzo .big{margin:18px 0 4px;font-size:64px}
-.prezzo ul{list-style:none;padding:0;margin:26px 0 28px;text-align:left}
-.prezzo li{padding:9px 0 9px 30px;position:relative;color:var(--t2);border-top:1px solid var(--bordo)}
-.prezzo li::before{content:"✓";position:absolute;left:4px;color:var(--verde);font-weight:700}
-
-/* faq */
-.faq{max-width:760px;margin:0 auto}
-details{background:var(--bg2);border:1px solid var(--bordo);border-radius:14px;padding:16px 20px;margin:10px 0}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";color:var(--t3);font-size:20px;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--t2);margin:10px 0 0}
-
-.finale{text-align:center;padding:90px 0}
-.confronto{max-width:860px;margin:0 auto;background:var(--bg2);border:1px solid var(--bordo);border-radius:20px;overflow:hidden}
-.confronto .riga{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:15px 24px;border-top:1px solid var(--bordo);align-items:center;font-size:15px}
-.confronto .riga.testa{border-top:0;background:#f7f8fa;font:600 13px var(--font);color:var(--t2);text-transform:uppercase;letter-spacing:.06em}
-.confronto .riga.testa span:nth-child(2){color:var(--blu)}
-.confronto .si{color:var(--verde);font-weight:600}
-.confronto .si::before{content:"✓ "}
-.confronto i{color:var(--t3);font-style:normal}
-footer{border-top:1px solid var(--bordo);padding:30px 0 44px;color:var(--t3);font-size:13px;text-align:center}
-footer a{color:var(--t2)}
-.appare{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.appare.vista{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.orbite .ruota{animation:none}.appare{opacity:1;transform:none;transition:none}}
-@media (max-width:760px){.vivo-eti{display:none}.confronto .riga{grid-template-columns:1fr 1fr;}.confronto .riga span:first-child{grid-column:1/3;font-weight:600}nav a.l{display:none}nav .wrap{gap:12px}.btn.pic{padding:9px 13px;font-size:13px}section{padding:64px 0}.numeri{grid-template-columns:1fr}.numeri div+div{border-left:0;border-top:1px solid var(--bordo)}.orbite{width:800px;height:800px}}
+  :root { --cyan: #22e3ff; --orange: #ff7a2b; }
+  .full { position: relative; height: 100vh; overflow: hidden; } canvas.cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ov { position: absolute; left: 0; right: 0; bottom: 8vh; text-align: center; z-index: 2; } .ov .btns { justify-content: center; }
+  #disk { height: 320vh; position: relative; } #disk .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .gb { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; z-index: 2; pointer-events: none; }
+  .gb b { display: block; font: 800 clamp(54px, 7vw, 120px)/1 Sora; } .gb span { color: var(--mute); font: 600 13px Sora; letter-spacing: .2em; text-transform: uppercase; }
+  .gb .free { color: var(--cyan); font: 800 clamp(22px, 2.4vw, 38px) Sora; margin-top: 10px; display: block; }
+  .side { position: absolute; left: 6vw; bottom: 10vh; max-width: 30vw; z-index: 2; } .side h2 { font-size: clamp(32px, 3.6vw, 60px); }
+  .split { height: 100vh; display: grid; grid-template-columns: .9fr 1.1fr; gap: 5vw; align-items: center; padding: 0 7vw; }
+  .frame { aspect-ratio: 1024/640; border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 40px 120px -40px rgba(255,122,43,.5), 0 0 0 1px rgba(255,255,255,.1); }
+  .tx { position: relative; height: 40vh; } .tx > div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; opacity: 0; } .tx h2 { font-size: clamp(36px, 4.2vw, 72px); } .tx p { color: var(--mute); margin-top: 12px; line-height: 1.6; }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1200px; margin: 40px auto 0; text-align: left; }
+  .feat .glass b { font: 800 18px Sora; } .feat .glass p { color: var(--mute); font-size: 14px; margin-top: 8px; line-height: 1.5; }
+  .ohero { position: relative; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; overflow: hidden; padding: 0 6vw; }
+  .ohero > * { position: relative; z-index: 1; }
+  .halo { position: absolute !important; z-index: 0 !important; width: 70vmin; height: 70vmin; border-radius: 50%; background: conic-gradient(from 0deg, #ff7a2b, #22e3ff, #8b5cff, #ff7a2b); filter: blur(90px); opacity: .35; animation: sp 18s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .otitle { font: 800 clamp(90px, 19vw, 330px)/.85 Sora; letter-spacing: -.06em; color: #f4f6ff; text-shadow: 0 0 60px rgba(255,122,43,.25); }
+  .otitle .ch { display: inline-block; }
+  .ocue { position: absolute !important; bottom: 4vh; font: 600 11px Sora; letter-spacing: .3em; color: rgba(255,255,255,.45); }
+  .back { position: fixed; left: 5vw; bottom: 4vh; z-index: 12; font: 600 12px Sora; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); text-decoration: none; }
+  @media (max-width: 800px) { .split, .feat { grid-template-columns: 1fr; } .side { max-width: 84vw; } }
 </style>
-</head>
-<body>
-<nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="#"><img src="img/icona.png" alt="">ORBITA</a>
-    <span class="sp"></span>
-    <a class="l" href="#prova" data-t="nav0">Live demo</a>
-    <a class="l" href="#come" data-t="nav1">How it works</a>
-    <a class="l" href="#sicura" data-t="nav3">Safety</a>
-    <a class="l" href="#prezzo" data-t="nav2">Price</a>
-    <a class="l" href="#faq">FAQ</a>
-    <button class="lang" id="lang" type="button">IT</button>
-    <a class="btn p pic" href="#prezzo" data-t="navcta">From 9.99 €</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <svg class="orbite" viewBox="0 0 1100 1100" aria-hidden="true">
-    <circle class="g" cx="550" cy="550" r="250"/>
-    <g class="ruota"><circle class="g tr" cx="550" cy="550" r="330"/></g>
-    <ellipse cx="550" cy="550" rx="520" ry="150" transform="rotate(-14 550 550)"/>
-    <ellipse class="tr" cx="550" cy="550" rx="470" ry="220" transform="rotate(24 550 550)"/>
-    <g transform="rotate(-14 550 550)"><circle r="7" fill="#0067c0"><animateMotion dur="30s" repeatCount="indefinite" path="M30 550 a520 150 0 1 0 1040 0 a520 150 0 1 0 -1040 0"/></circle></g>
-    <g transform="rotate(24 550 550)"><circle r="5" fill="#0f9d6b"><animateMotion dur="44s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M80 550 a470 220 0 1 0 940 0 a470 220 0 1 0 -940 0"/></circle></g>
-  </svg>
-  <div class="wrap">
-    <span class="eti mono"><i></i><span data-t="slogan">Pay once. Yours forever.</span></span>
-    <h1 data-t="h1" data-html>See what fills your disk.<br><span class="blu">Clean it safely.</span></h1>
-    <p class="sub" data-t="sub">Orbita shows your whole Windows disk in one ring. Everything that's safe to remove is already checked, and every item is explained in plain words, so you always know what you're deleting.</p>
-    <div class="cta">
-      <a class="btn p" href="https://apps.microsoft.com/detail/9MX30RB7P5GT" target="_blank" rel="noopener" data-t="ctaStore" onclick="window.goatcounter&&goatcounter.count({path:'scarica-store',event:true})">Get it free on the Microsoft Store</a>
-      <a class="btn s" href="#prova" data-t="ctaDemo">▶ Try it right here</a>
-      <a class="btn s" href="#prezzo" data-t="cta1" onclick="window.goatcounter&&goatcounter.count({path:'compra-vita',event:true})">Orbita Pro · from 9.99 €</a>
-    </div>
-    <div class="gratis-hero" data-t="gratis">Your first full cleanup is free. Not impressed? You pay nothing.</div>
-    <div class="nota" data-t="nota">On the Microsoft Store · Windows 10 and 11 · first cleanup free</div>
-
-    <div class="vetrina appare" id="prova">
-      <div class="alone"></div>
-      <div class="switch" role="group" aria-label="Theme">
-        <button type="button" class="on" data-tema="light" data-t="chiaro">Light</button>
-        <button type="button" data-tema="dark" data-t="scuro">Dark</button>
-      </div>
-      <div style="position:relative"><span class="vivo-eti"><i></i><span data-t="vivoEti">Live: the real app. Tap the colors, try a cleanup.</span></span>
-      <div class="finestra" id="vivo"><img id="shot" src="img/orbita-light-en.jpg?v=0911" width="1400" height="840" alt="Orbita: disk ring by category and recommended cleanup"></div></div>
-      <p class="nota" data-t="vivoN">Sample data, running in your browser: nothing on your PC is touched.</p>
-    </div>
-  </div>
-</header>
-
-<section id="passi">
-  <div class="wrap">
-    <div class="kick mono" data-t="kp">Three steps</div>
-    <h2 data-t="pt">From "disk full" to free space in a minute</h2>
-    <p class="lead" data-t="pl">No settings to learn. Orbita does the reading, you make the call.</p>
-    <div class="passi">
-      <div class="passo appare"><b>01</b><h3 data-t="p1t">Scan</h3><p data-t="p1p">Orbita reads the whole disk in about thirty seconds and draws it as one ring.</p></div>
-      <div class="passo appare"><b>02</b><h3 data-t="p2t">Understand</h3><p data-t="p2p">Tap a color to see what's inside. Every item says what it is and whether it's safe to remove.</p></div>
-      <div class="passo appare"><b>03</b><h3 data-t="p3t">Clean</h3><p data-t="p3p">The safe stuff is already checked. One click and the ring shrinks in front of you.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="come">
-  <div class="wrap">
-    <div class="kick mono" data-t="k1">How it works</div>
-    <h2 data-t="s1t">Your disk, finally readable</h2>
-    <p class="lead" data-t="s1l">Windows tells you the disk is full. Orbita tells you why, and what you can safely do about it.</p>
-    <div class="grid">
-      <div class="card appare"><div class="ic">◉</div><h3 data-t="f1t">One ring, the whole disk</h3><p data-t="f1p">Games, caches, Windows updates, downloads: every color is a category. Tap one to see the biggest folders and files.</p></div>
-      <div class="card appare"><div class="ic">✓</div><h3 data-t="f2t">Safe items pre-checked</h3><p data-t="f2p">Only things that rebuild themselves: browser and app caches, temp files, old update packages, game shader caches.</p></div>
-      <div class="card appare"><div class="ic">?</div><h3 data-t="f3t">Every item explained</h3><p data-t="f3p">"What is it?" tells you in plain words what each item is and what happens if you remove it. No jargon.</p></div>
-      <div class="card appare"><div class="ic">⟳</div><h3 data-t="f4t">Weekly automatic cleanup</h3><p data-t="f4p">With Orbita Pro it cleans the safe stuff on its own once a week and sends you a notification.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="kick mono" data-t="k2">Real numbers</div>
-    <h2 data-t="s2t">Tested on a real PC</h2>
-    <p class="lead" data-t="s2l">On the developer's gaming PC, the first scan found:</p>
-    <div class="numeri appare">
-      <div><div class="big v" data-conta="38" data-suff=" GB">38 GB</div><p data-t="n1">ready to free, all safe</p></div>
-      <div><div class="big" data-conta="23" data-suff=" GB">23 GB</div><p data-t="n2">of NVIDIA graphics cache, from games played months ago</p></div>
-      <div><div class="big">~30 s</div><p data-t="n3">to read 800,000 files</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="sicura" class="scura">
-  <div class="wrap">
-    <div class="kick mono" data-t="k3">Safety first</div>
-    <h2 data-t="s3t">Built to never break anything</h2>
-    <p class="lead" data-t="s3l">A cleaner you can trust has to say no more often than yes.</p>
-    <div class="grid">
-      <div class="card appare"><div class="ic">▣</div><h3 data-t="g1t">Only known folders</h3><p data-t="g1p">Orbita deletes only inside a list of known cache and temp folders. Never your documents, never system files.</p></div>
-      <div class="card appare"><div class="ic">↺</div><h3 data-t="g2t">Your files go to the Recycle Bin</h3><p data-t="g2p">Big files you pick yourself go to the Recycle Bin, so you can always restore them.</p></div>
-      <div class="card appare"><div class="ic">⊞</div><h3 data-t="g3t">Microsoft's own tools</h3><p data-t="g3p">Windows component cleanup runs through Microsoft's official tool (DISM), never by hand.</p></div>
-      <div class="card appare"><div class="ic">◌</div><h3 data-t="g4t">Nothing leaves your PC</h3><p data-t="g4p">No accounts, no tracking, no file lists sent anywhere. The scan stays on your computer.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="diversa" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="kick mono" data-t="k5">Why it's different</div>
-    <h2 data-t="c0t">A cleaner that respects you</h2>
-    <p class="lead" data-t="c0l">Most disk cleaners want a subscription, scare you with red warnings and hide what they delete. Orbita does the opposite.</p>
-    <div class="confronto appare">
-      <div class="riga testa"><span></span><span>Orbita</span><span data-t="c0x">Typical cleaners</span></div>
-      <div class="riga"><span data-t="c1">Subscription</span><b class="si" data-t="c1a">Never: pay once</b><i data-t="c1b">Often yearly</i></div>
-      <div class="riga"><span data-t="c2">Explains every item</span><b class="si" data-t="c2a">Yes, in plain words</b><i data-t="c2b">Rarely</i></div>
-      <div class="riga"><span data-t="c3">Fake "PC at risk" alarms</span><b class="si" data-t="c3a">None</b><i data-t="c3b">Common</i></div>
-      <div class="riga"><span data-t="c4">Extra software in the installer</span><b class="si" data-t="c4a">Never</b><i data-t="c4b">Sometimes</i></div>
-      <div class="riga"><span data-t="c5">Your files</span><b class="si" data-t="c5a">Recycle Bin, always</b><i data-t="c5b">Deleted for good</i></div>
-      <div class="riga"><span data-t="c6">Data sent online</span><b class="si" data-t="c6a">Nothing</b><i data-t="c6b">Usage stats</i></div>
-    </div>
-  </div>
-</section>
-
-<section id="telefono" class="scura">
-  <div class="wrap tel">
-    <div>
-      <div class="kick mono" data-t="kt">Coming to your phone</div>
-      <h2 data-t="tt">Your phone is full too. We know.</h2>
-      <p class="lead" data-t="tl">Orbita for Android and iPhone finds what eats your storage and lets you choose what to delete, one photo at a time.</p>
-      <ul>
-        <li data-t="t1">Duplicate photos and videos, side by side</li>
-        <li data-t="t2">Huge videos and forgotten screenshots</li>
-        <li data-t="t3">Apps you haven't opened in months (Android)</li>
-        <li data-t="t4">Nothing deleted without your OK</li>
-      </ul>
-      <div class="store"><span>Google Play<small data-t="presto">coming soon</small></span><span>App Store<small data-t="presto2">coming soon</small></span></div>
-    </div>
-    <div class="telefono appare" id="tel">
-      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="78" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="20"/>
-        <circle class="arco" data-l="180" cx="100" cy="100" r="78" fill="none" stroke="#ff9f1c" stroke-width="20" stroke-dasharray="0 490" transform="rotate(-90 100 100)"/>
-        <circle class="arco" data-l="120" cx="100" cy="100" r="78" fill="none" stroke="#2ec4ff" stroke-width="20" stroke-dasharray="0 490" stroke-dashoffset="-184" transform="rotate(-90 100 100)"/>
-        <circle class="arco" data-l="60" cx="100" cy="100" r="78" fill="none" stroke="#9b6bff" stroke-width="20" stroke-dasharray="0 490" stroke-dashoffset="-308" transform="rotate(-90 100 100)"/>
-        <circle class="arco" data-l="70" cx="100" cy="100" r="78" fill="none" stroke="#7c8cff" stroke-width="20" stroke-dasharray="0 490" stroke-dashoffset="-372" transform="rotate(-90 100 100)"/></svg>
-      <div class="gb" data-conta="11.4" data-suff=" GB">0 GB</div>
-      <div class="gbn" data-t="tg">you can free up</div>
-    </div>
-  </div>
-</section>
-
-<section id="prezzo">
-  <div class="wrap prezzo">
-    <div class="kick mono" data-t="k4">Price</div>
-    <h2 data-t="s4t">Pay once. Yours forever.</h2>
-    <p class="lead" data-t="s4l">Try a full cleanup for free. If Orbita doesn't impress you, you pay nothing. If it does, you pay once and it's yours forever.</p>
-    <div class="pacchi appare">
-      <div class="pacco">
-        
-        <div class="pnome" data-t="pk1n">Personal · 1 PC</div>
-        <div class="big" data-t="pk1v">9.99 €</div>
-        <div class="perpc" data-t="pk1p">9.99 € per PC</div>
-        <div class="chi" data-t="pk1c">Your own PC.</div>
-        <a class="btn s" href="https://buy.stripe.com/8x26oBbXDgOI2B5fMidMI05" target="_blank" rel="noopener" data-t="scegli" onclick="window.goatcounter&&goatcounter.count({path:'compra-pk1',event:true})">Choose</a>
-      </div>
-      <div class="pacco top">
-        <span class="badge" data-t="conviene">Best value</span>
-        <div class="pnome" data-t="pk3n">Home · 3 PCs</div>
-        <div class="big" data-t="pk3v">14.99 €</div>
-        <div class="perpc" data-t="pk3p">only 5 € per PC</div>
-        <div class="chi" data-t="pk3c">Yours, your work laptop and the family PC.</div>
-        <a class="btn p" href="https://buy.stripe.com/bJebIVgdTeGAcbFcA6dMI06" target="_blank" rel="noopener" data-t="scegli" onclick="window.goatcounter&&goatcounter.count({path:'compra-pk3',event:true})">Choose</a>
-      </div>
-      <div class="pacco">
-        
-        <div class="pnome" data-t="pk5n">Family · 5 PCs</div>
-        <div class="big" data-t="pk5v">19.99 €</div>
-        <div class="perpc" data-t="pk5p">only 4 € per PC</div>
-        <div class="chi" data-t="pk5c">Every PC in the house, one key.</div>
-        <a class="btn s" href="https://buy.stripe.com/cNi6oB6DjgOIa3x9nUdMI07" target="_blank" rel="noopener" data-t="scegli" onclick="window.goatcounter&&goatcounter.count({path:'compra-pk5',event:true})">Choose</a>
-      </div>
-    </div>
-    <div class="card incluso appare">
-      <div class="nota" data-t="prezzoN">one-time · no subscription, ever</div>
-      <ul>
-        <li data-t="p1">Free: scan, disk map and your first full cleanup</li>
-        <li data-t="p2">Orbita Pro: unlimited cleanups</li>
-        <li data-t="p3">Weekly automatic cleanup</li>
-        <li data-t="p5">Light and dark theme</li>
-        <li data-t="p4">6 languages: English, Italiano, Español, Português, Deutsch, Français</li>
-      </ul>
-      <div class="nota" data-t="consegna">Secure checkout by Stripe (card, Apple Pay, Google Pay). Your license key arrives by email within a few hours.</div>
-    </div>
-  </div>
-</section>
-
-<section id="faq" style="padding-top:0">
-  <div class="wrap faq">
-    <h2>FAQ</h2>
-    <details><summary data-t="q1">Is it safe?</summary><p data-t="a1">Orbita only empties folders that programs rebuild by themselves (caches and temporary files). Files you choose by hand go to the Recycle Bin. Before any cleanup you see exactly what will be removed. As with any tool that deletes files, keep a backup of your important data.</p></details>
-    <details><summary data-t="q2">Why will my games start a bit slower once?</summary><p data-t="a2">Cleaning the graphics (shader) cache means each game rebuilds it the first time you launch it. After that, everything is as before.</p></details>
-    <details><summary data-t="q3">Does it work on Windows 10?</summary><p data-t="a3">Yes, Windows 10 and Windows 11, 64-bit.</p></details>
-    <details><summary data-t="q4">Do you collect my data?</summary><p data-t="a4">No. The scan stays on your PC and no list of your files is ever sent. Your Pro key is checked on your own PC, without internet. Internet is only used, in the version from this site, to see if a new version is out. The optional "What is it?" AI feature only works with your own API key and sends only folder names and sizes, never file contents.</p></details>
-    <details><summary data-t="q5">Can I use it on more than one PC?</summary><p data-t="a5">Yes: choose Personal (1 PC, 9.99 €), Home (3 PCs, 14.99 €) or Family (5 PCs, 19.99 €). If you change PC, write to us and we move your key.</p></details>
-    <details><summary data-t="q6">What do I get for free?</summary><p data-t="a6">Scanning, the disk map, every explanation and your first full cleanup. Orbita Pro adds unlimited cleanups and the weekly automatic cleanup.</p></details>
-    <details><summary data-t="q7">What happens to my files?</summary><p data-t="a7">Caches and temporary files are emptied (programs rebuild them by themselves). Big files you pick yourself go to the Recycle Bin, so you can restore them. Documents, photos and system files are never pre-checked.</p></details>
-  </div>
-</section>
-
-<section id="accesso" class="finale scura">
-  <div class="wrap">
-    <h2 data-t="s5t">Free up your disk today</h2>
-    <p class="lead" data-t="s5l">Orbita Pro: unlimited cleanups and weekly automatic cleanup, one payment, yours forever. Download it free from the Microsoft Store, then choose your plan.</p>
-    <div class="cta" style="margin-top:22px"><a class="btn p" href="https://apps.microsoft.com/detail/9MX30RB7P5GT" target="_blank" rel="noopener" data-t="ctaStore2" onclick="window.goatcounter&&goatcounter.count({path:'scarica-store',event:true})">Get it free on the Microsoft Store</a>
-    <a class="btn p" href="#prezzo" data-t="s5b" style="background:var(--sblu)" onclick="window.goatcounter&&goatcounter.count({path:'compra-vita',event:true})">Orbita Pro · from 9.99 €</a></div>
-    <p class="nota" style="margin-top:14px"><a id="mail" href="mailto:studiovacchini@gmail.com?subject=Orbita" style="color:var(--st2)" data-t="contatto">Questions? studiovacchini@gmail.com</a></p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div data-t="foot">© 2026 Andrea Vacchini. All rights reserved. Orbita is not affiliated with Microsoft, NVIDIA, AMD, Intel or Valve.</div>
-    <div style="margin-top:8px"><a id="eula" href="legal/EULA_en.txt" data-t="eula">License agreement and privacy</a> · <a href="../" data-t="autore">Made by Andrea Vacchini</a></div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var IT={nav0:"Demo dal vivo",ctaDemo:"▶ Provala qui, adesso",
-  vivoEti:"Dal vivo: è la vera app. Tocca i colori, prova la pulizia.",vivoN:"Dati di esempio, nel tuo browser: sul tuo PC non viene toccato niente.",
-  kp:"Tre passi",pt:"Da \"disco pieno\" a spazio libero in un minuto",pl:"Niente impostazioni da imparare. Orbita legge, tu decidi.",
-  p1t:"Scansiona",p1p:"Orbita legge tutto il disco in una trentina di secondi e lo disegna in un solo anello.",
-  p2t:"Capisci",p2p:"Tocca un colore e vedi cosa c'è dentro. Ogni voce dice cos'è e se si può togliere.",
-  p3t:"Pulisci",p3p:"Le voci sicure sono già spuntate. Un clic e l'anello si restringe davanti a te.",
-  kt:"In arrivo sul telefono",tt:"Anche il telefono è pieno. Lo sappiamo.",tl:"Orbita per Android e iPhone trova cosa occupa la memoria e ti lascia scegliere cosa cancellare, una foto alla volta.",
-  t1:"Foto e video doppi, uno accanto all'altro",t2:"Video enormi e screenshot dimenticati",t3:"App che non apri da mesi (Android)",t4:"Niente viene cancellato senza il tuo ok",presto:"in arrivo",presto2:"in arrivo",tg:"che puoi liberare",
-  k5:"Perché è diversa",c0t:"Un pulitore che ti rispetta",c0l:"Molti programmi di pulizia vogliono un abbonamento, ti spaventano con avvisi rossi e non dicono cosa cancellano. Orbita fa il contrario.",
-  c0x:"Pulitori tipici",c1:"Abbonamento",c1a:"Mai: paghi una volta",c1b:"Spesso annuale",c2:"Spiega ogni voce",c2a:"Sì, in parole semplici",c2b:"Raramente",
-  c3:"Falsi allarmi \"PC a rischio\"",c3a:"Nessuno",c3b:"Frequenti",c4:"Altri programmi nell'installazione",c4a:"Mai",c4b:"A volte",
-  c5:"I tuoi file",c5a:"Nel Cestino, sempre",c5b:"Cancellati per sempre",c6:"Dati inviati online",c6a:"Nessuno",c6b:"Statistiche d'uso",
-  nav1:"Come funziona",nav2:"Prezzo",nav3:"Sicurezza",navcta:"Da 9,99 €",compra:"Compra Orbita Pro · 9,99 €",consegna:"Pagamento sicuro con Stripe (carta, Apple Pay, Google Pay). La chiave di licenza arriva per email entro poche ore.",contatto:"Domande? studiovacchini@gmail.com",slogan:"Paga una volta. Tua per sempre.",
-  h1:'Guarda cosa riempie il disco.<br><span class="blu">Puliscilo in sicurezza.</span>',
-  sub:"Orbita mostra tutto il disco di Windows in un solo anello. Quello che si può togliere senza rischi è già spuntato, e ogni voce è spiegata in parole semplici: sai sempre cosa stai cancellando.",
-  cta1:"Orbita Pro · da 9,99 €",cta2:"Guarda come funziona",nota:"Sul Microsoft Store · Windows 10 e 11 · prima pulizia gratis",ctaStore:"Scarica gratis dal Microsoft Store",chiaro:"Chiaro",scuro:"Scuro",
-  k1:"Come funziona",k2:"Numeri veri",k3:"Prima la sicurezza",k4:"Prezzo",
-  s1t:"Il tuo disco, finalmente leggibile",s1l:"Windows ti dice che il disco è pieno. Orbita ti dice perché, e cosa puoi fare in sicurezza.",
-  f1t:"Un anello, tutto il disco",f1p:"Giochi, cache, aggiornamenti di Windows, download: ogni colore è una categoria. Toccane uno e vedi le cartelle e i file più pesanti.",
-  f2t:"Le voci sicure già spuntate",f2p:"Solo cose che si ricreano da sole: cache di browser e app, file temporanei, vecchi aggiornamenti, cache grafica dei giochi.",
-  f3t:"Ogni voce spiegata",f3p:"\"Cos'è?\" ti dice in parole semplici cos'è ogni voce e cosa succede se la togli. Niente gergo.",
-  f4t:"Pulizia automatica settimanale",f4p:"Con Orbita Pro pulisce da sola le voci sicure una volta a settimana e ti avvisa con una notifica.",
-  s2t:"Provata su un PC vero",s2l:"Sul PC da gioco dello sviluppatore, la prima scansione ha trovato:",
-  n1:"da liberare, tutti sicuri",n2:"di cache grafica NVIDIA, di giochi giocati mesi fa",n3:"per leggere 800.000 file",
-  s3t:"Fatta per non rompere niente",s3l:"Un programma di pulizia affidabile deve dire di no più spesso che di sì.",
-  g1t:"Solo cartelle note",g1p:"Orbita cancella solo dentro un elenco di cartelle di cache e temporanei conosciute. Mai i tuoi documenti, mai i file di sistema.",
-  g2t:"I tuoi file vanno nel Cestino",g2p:"I file grandi che scegli tu finiscono nel Cestino: puoi sempre recuperarli.",
-  g3t:"Gli strumenti di Microsoft",g3p:"La pulizia dei componenti di Windows passa dallo strumento ufficiale di Microsoft (DISM), mai a mano.",
-  g4t:"Niente esce dal tuo PC",g4p:"Nessun account, nessun tracciamento, nessun elenco di file inviato da nessuna parte. La scansione resta sul tuo computer.",
-  s4t:"Paga una volta. Tua per sempre.",s4l:"Prova gratis una pulizia completa. Se Orbita non ti convince, non paghi niente. Se ti convince, paghi una volta ed è tua per sempre.",gratis:"La prima pulizia completa è gratis. Se non ti convince, non paghi niente.",
-  lancio:"Prezzo di lancio",conviene:"Conviene di più",scegli:"Scegli",pk1n:"Personale · 1 PC",pk1v:"9,99 €",pk3v:"14,99 €",pk5v:"19,99 €",pk1p:"9,99 € per PC",pk1c:"Il tuo PC.",pk3n:"Casa · 3 PC",pk3p:"solo 5 € a PC",pk3c:"Il tuo, il portatile del lavoro e il PC di famiglia.",pk5n:"Famiglia · 5 PC",pk5p:"solo 4 € a PC",pk5c:"Tutti i PC di casa, una sola chiave.",prezzo:"9,99 €",prezzoN:"una volta sola · mai un abbonamento",
-  p1:"Gratis: scansione, mappa del disco e la prima pulizia completa",p2:"Orbita Pro: pulizie illimitate",p3:"Pulizia automatica settimanale",p5:"Tema chiaro e scuro",p4:"6 lingue: English, Italiano, Español, Português, Deutsch, Français",
-  s5t:"Libera il disco oggi",s5l:"Orbita Pro: pulizie illimitate e pulizia automatica settimanale, un solo pagamento, tua per sempre. Scaricala gratis dal Microsoft Store, poi scegli il pacchetto.",ctaStore2:"Scarica gratis dal Microsoft Store",s5b:"Orbita Pro · da 9,99 €",
-  q1:"È sicura?",a1:"Orbita svuota solo cartelle che i programmi ricreano da soli (cache e file temporanei). I file che scegli a mano vanno nel Cestino. Prima di ogni pulizia vedi esattamente cosa verrà tolto. Come con ogni strumento che cancella file, tieni una copia di sicurezza dei dati importanti.",
-  q2:"Perché i giochi partiranno un po' più lenti una volta?",a2:"Pulendo la cache grafica (shader), ogni gioco la ricrea al primo avvio. Dopo, tutto torna come prima.",
-  q3:"Funziona su Windows 10?",a3:"Sì, Windows 10 e Windows 11 a 64 bit.",
-  q4:"Raccogliete i miei dati?",a4:"No. La scansione resta sul tuo PC e nessun elenco dei tuoi file viene mai inviato. La chiave Pro si verifica sul tuo PC, senza internet. Internet serve solo, nella versione scaricata da questo sito, per vedere se è uscita una versione nuova. La funzione facoltativa \"Cos'è?\" con l'IA funziona solo con una tua chiave API e invia solo nomi e dimensioni delle cartelle, mai il contenuto dei file.",
-  q5:"Posso usarla su più di un PC?",a5:"Sì: scegli Personale (1 PC, 9,99 €), Casa (3 PC, 14,99 €) o Famiglia (5 PC, 19,99 €). Se cambi PC, scrivici e spostiamo la chiave.",q6:"Cosa ho gratis?",a6:"La scansione, la mappa del disco, tutte le spiegazioni e la prima pulizia completa. Orbita Pro aggiunge pulizie illimitate e la pulizia automatica settimanale.",q7:"Cosa succede ai miei file?",a7:"Cache e file temporanei vengono svuotati (i programmi li ricreano da soli). I file grandi che scegli tu vanno nel Cestino, così puoi recuperarli. Documenti, foto e file di sistema non vengono mai spuntati in automatico.",
-  foot:"© 2026 Andrea Vacchini. Tutti i diritti riservati. Orbita non è affiliata a Microsoft, NVIDIA, AMD, Intel o Valve.",
-  eula:"Contratto di licenza e privacy",autore:"Creata da Andrea Vacchini"};
-  var els=document.querySelectorAll("[data-t]"),EN={};
-  els.forEach(function(e){EN[e.dataset.t]=e.hasAttribute("data-html")?e.innerHTML:e.textContent;});
-  var btn=document.getElementById("lang"),shot=document.getElementById("shot"),tema="light";
-  function foto(){if(!shot||!shot.isConnected)return;shot.src="img/orbita-"+tema+"-"+document.documentElement.lang+".jpg?v=0911";}
-  function set(l){
-    var d=l==="it"?IT:EN;
-    els.forEach(function(e){var v=d[e.dataset.t];if(v==null)return;if(e.hasAttribute("data-html"))e.innerHTML=v;else e.textContent=v;});
-    document.documentElement.lang=l;foto();if(typeof ricarica==="function")ricarica();
-    document.getElementById("eula").href="legal/EULA_"+l+".txt";
-    document.getElementById("mail").href="mailto:studiovacchini@gmail.com?subject=Orbita";
-    btn.textContent=l==="it"?"EN":"IT";
-    try{localStorage.setItem("orbita-lang",l);}catch(e){}
-  }
-  var salvata=null;try{salvata=localStorage.getItem("orbita-lang");}catch(e){}
-  var l=salvata||((navigator.language||"en").slice(0,2)==="it"?"it":"en");
-  if(l==="it")set("it");
-  btn.onclick=function(){set(document.documentElement.lang==="it"?"en":"it");};
-  document.querySelectorAll(".switch button").forEach(function(b){
-    b.onclick=function(){tema=b.dataset.tema;document.querySelectorAll(".switch button").forEach(function(x){x.classList.toggle("on",x===b);});foto();
-      document.querySelectorAll("iframe").forEach(function(f){try{f.contentWindow.postMessage({orbitaTema:tema},"*");}catch(e){}});};
-  });
-  ["light","dark"].forEach(function(t){["it","en"].forEach(function(g){var i=new Image();i.src="img/orbita-"+t+"-"+g+".jpg?v=0911";});});
-  // Orbita vera, in funzione dentro la pagina (dati di esempio): la usa chi visita, niente loop.
-  var vivo=document.getElementById("vivo");
-  function scala(c){var f=c&&c.querySelector("iframe");if(!f)return;var k=c.clientWidth/1360;f.style.transform="scale("+k+")";c.style.height=Math.round(860*k)+"px";}
-  function app(c){
-    var f=document.createElement("iframe");f.width=1360;f.height=860;f.title="Orbita";f.setAttribute("scrolling","no");
-    f.src="app/?lang="+document.documentElement.lang+"&tema="+tema;
-    c.innerHTML="";c.appendChild(f);scala(c);return f;
-  }
-  function ricarica(){if(vivo&&vivo.querySelector("iframe"))app(vivo);}
-  var piccolo=matchMedia("(max-width:760px)").matches;
-  if(!piccolo)addEventListener("load",function(){app(vivo);});
-  addEventListener("resize",function(){scala(vivo);});
-  // numeri che salgono e anello del telefono che si riempie quando entrano in vista
-  function conta(e){var fin=parseFloat(e.dataset.conta),suff=e.dataset.suff||"",dec=fin%1?1:0,t0=null,it=document.documentElement.lang==="it";
-    function f(t){t0=t0||t;var k=Math.min(1,(t-t0)/1400);k=1-Math.pow(1-k,3);var v=(fin*k).toFixed(dec);e.textContent=(it?v.replace(".",","):v)+suff;if(k<1)requestAnimationFrame(f);}
-    requestAnimationFrame(f);}
-  if("IntersectionObserver" in window){
-    var oc=new IntersectionObserver(function(v){v.forEach(function(x){if(x.isIntersecting){conta(x.target);oc.unobserve(x.target);}});},{threshold:.6});
-    document.querySelectorAll("[data-conta]").forEach(function(e){oc.observe(e);});
-    var ot=new IntersectionObserver(function(v){if(v[0].isIntersecting){document.querySelectorAll("#tel .arco").forEach(function(a,i){setTimeout(function(){a.setAttribute("stroke-dasharray",a.dataset.l+" 490");},i*180);});ot.disconnect();}},{threshold:.5});
-    ot.observe(document.getElementById("tel"));
-  }else document.querySelectorAll("#tel .arco").forEach(function(a){a.setAttribute("stroke-dasharray",a.dataset.l+" 490");});
-  var nav=document.getElementById("nav");
-  addEventListener("scroll",function(){nav.classList.toggle("ombra",scrollY>8);},{passive:true});
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(v){v.forEach(function(x){if(x.isIntersecting){x.target.classList.add("vista");io.unobserve(x.target);}});},{threshold:.12});
-    document.querySelectorAll(".appare").forEach(function(e){io.observe(e);});
-  }else document.querySelectorAll(".appare").forEach(function(e){e.classList.add("vista");});
-})();
+</head><body>
+<a class="back" href="../">← Tutti i progetti</a>
+<nav class="nav"><span>Orbita</span><span><a href="#disk">Come funziona</a><a href="#prezzo">Prezzo</a></span></nav>
+<main>
+  <section class="ohero"><div class="halo"></div><p class="eyebrow">Windows e Android</p><div class="otitle" id="ot">ORBITA</div><p class="lead" style="margin:18px auto 0">Vedi cosa riempie il disco. Pulisci in sicurezza, con un clic.</p><div class="btns" style="justify-content:center;margin-top:30px"><a class="btn" href="#prezzo">Scarica gratis dal Microsoft Store</a><a class="btn ghost" href="#disk">Guarda come funziona</a></div><div class="ocue">SCORRI PER ANALIZZARE IL DISCO</div></section>
+  <section id="disk"><div class="stick"><canvas class="cv" id="c2"></canvas>
+    <div class="gb"><span>Analisi</span><b id="gbn">0</b><span>file letti</span><span class="free" id="free"></span></div>
+    <div class="side"><p class="eyebrow">Scorri</p><h2 id="sh">Ogni punto è un file</h2><p class="lead" id="sp">Orbita legge il disco in pochi secondi e raggruppa i file per categoria.</p></div></div></section>
+  <section class="split"><div><div class="tx" id="tx">
+      <div><span class="eyebrow">Scansione</span><h2>Tutto il disco in 20 secondi</h2><p>864.116 file letti su un PC vero.</p></div>
+      <div><span class="eyebrow">Categorie</span><h2>Sai cosa pesa</h2><p>Cache, aggiornamenti, doppioni, file vecchi: ogni cosa al suo posto.</p></div>
+      <div><span class="eyebrow">Sicurezza</span><h2>Niente sorprese</h2><p>Fatture, contratti e documenti importanti vengono esclusi in automatico.</p></div>
+    </div></div><div class="frame"><canvas class="cv" id="c3"></canvas></div></section>
+  <section class="panel center" id="prezzo"><p class="eyebrow">Gratis da scaricare · Pro con pagamento unico</p><h2 data-reveal>Più spazio, zero abbonamenti</h2>
+    <div class="feat"><div class="glass"><b>Microsoft Store</b><p>Installazione sicura e aggiornamenti automatici.</p></div><div class="glass"><b>Android</b><p>La stessa pulizia anche sul telefono.</p></div><div class="glass"><b>6 lingue</b><p>Italiano, inglese e altre quattro.</p></div><div class="glass"><b>Licenze firmate</b><p>Verificate offline, senza account.</p></div></div>
+    <div class="btns" style="justify-content:center;margin-top:40px"><a class="btn" href="https://apps.microsoft.com/detail/9MX30RB7P5GT">Scarica gratis</a></div><div class="btns" style="justify-content:center;margin-top:18px"><a class="btn ghost" href="https://buy.stripe.com/8x26oBbXDgOI2B5fMidMI05">Pro · 1 PC · 9,99 €</a><a class="btn ghost" href="https://buy.stripe.com/bJebIVgdTeGAcbFcA6dMI06">Pro · 3 PC · 14,99 €</a><a class="btn ghost" href="https://buy.stripe.com/cNi6oB6DjgOIa3x9nUdMI07">Pro · 5 PC · 19,99 €</a></div><p class="lead" style="margin:14px auto 0;font-size:14px">Pagamento unico, licenza firmata da inserire nell'app. <a href="classico.html" style="color:var(--cyan)">Versione completa della pagina</a></p></section>
+  <section class="full"><canvas class="cv" id="c4"></canvas><div class="ov" style="bottom:auto;top:50%;transform:translateY(-50%)"><h2 data-reveal>Il tuo disco, finalmente leggibile</h2></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { burn, blob, visible } from '../kit/fx.js';
+import { smoothScroll, revealText } from '../kit/dom.js';
+const { gsap, ScrollTrigger } = window; smoothScroll(); revealText();
+const $ = id => document.getElementById(id);
+const ot = $('ot'); ot.innerHTML = [...ot.textContent].map(ch => '<span class="ch">' + ch + '</span>').join('');
+gsap.from('#ot .ch', { yPercent: 110, rotateX: -80, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .06, delay: .2 });
+gsap.to('#ot', { scale: .85, opacity: 0, yPercent: 20, scrollTrigger: { trigger: '.ohero', start: 'top top', end: 'bottom top', scrub: true } });
+const gal = burn($('c3'), { images: ['../media/orbita-dark-it.jpg', '../media/orbita-dark-en.jpg', '../media/orbita.jpg'] });
+const end = blob($('c4'), { dim: .5 });
+// disco: anello di "file" divisi per categoria; scorrendo i file inutili volano via
+const c2 = $('c2'), r = new THREE.WebGLRenderer({ canvas: c2, antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setClearColor('#05060f');
+const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 200); cam.position.set(0, 13, 17); cam.lookAt(0, -1.5, 0);
+const N = 60000, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), rnd = new Float32Array(N * 2);
+const CATS = [['#ff7a2b', .34], ['#22e3ff', .18], ['#8b5cff', .14], ['#ff4fd8', .12], ['#ffd27a', .08], ['#5f7dff', .14]];
+let acc = 0; const bounds = CATS.map(([c, w]) => { const b = [acc, acc + w, new THREE.Color(c)]; acc += w; return b; });
+for (let i = 0; i < N; i++) { const u = Math.random(), a = u * Math.PI * 2, rr = 7 + Math.random() * 2.2 + (Math.random() < .1 ? Math.random() * 1.5 : 0); pos.set([Math.cos(a) * rr, (Math.random() - .5) * .9, Math.sin(a) * rr], i * 3);
+  const cat = bounds.find(b => u >= b[0] && u < b[1]) || bounds[0]; col.set([cat[2].r, cat[2].g, cat[2].b], i * 3); rnd.set([Math.random(), u], i * 2); }
+const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aR', new THREE.BufferAttribute(rnd, 2));
+const U = { uScan: { value: 0 }, uFree: { value: 0 }, uT: { value: 0 }, uPx: { value: Math.min(devicePixelRatio, 2) } };
+const pts = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+  vertexShader: `attribute vec2 aR; uniform float uScan, uFree, uT, uPx; varying vec3 vC; varying float vA;
+    void main(){ vec3 p=position; float seen=step(aR.y, uScan); float junk=step(aR.x, .14)*step(.34, aR.y);  // ~14% dei file fuori dalla categoria principale = inutili
+      float fly=junk*uFree; vec3 dir=normalize(vec3(p.x, 0., p.z)); p+=dir*fly*(10.+aR.x*60.); p.y+=fly*(aR.x-.07)*80.; p.y+=sin(uT*2.+aR.x*40.)*.05;
+      vec4 mv=modelViewMatrix*vec4(p,1.); gl_PointSize=uPx*(1.2+seen*.8)*(30./-mv.z); gl_Position=projectionMatrix*mv;
+      vC=mix(vec3(.25,.3,.45), color, seen); vA=(.25+seen*.6)*(1.-fly*.9); }`,
+  fragmentShader: `varying vec3 vC; varying float vA; void main(){ vec2 q=gl_PointCoord-.5; if(dot(q,q)>.25) discard; gl_FragColor=vec4(vC,vA); }` }));
+sc.add(pts);
+const fit2 = () => { r.setSize(c2.clientWidth, c2.clientHeight, false); cam.aspect = c2.clientWidth / c2.clientHeight; cam.updateProjectionMatrix(); const k = cam.aspect < 1 ? 1.9 : 1; cam.position.set(0, 13 * k, 17 * k); cam.lookAt(0, -1.5, 0); }; fit2();
+const STEPS = [['Ogni punto è un file', 'Orbita legge il disco in pochi secondi e raggruppa i file per categoria.'], ['Colori = categorie', 'Arancione i dati, ciano la cache, viola gli aggiornamenti, rosa i doppioni.'], ['Via quello che non serve', 'I file inutili volano via. Restano solo quelli che usi.']];
+let dp = 0, step = -1;
+ScrollTrigger.create({ trigger: '#disk', start: 'top top', end: 'bottom bottom', onUpdate: s => dp = s.progress });
+const tx = [...document.querySelectorAll('#tx > div')]; gsap.set(tx[0], { opacity: 1 }); let ct = 0;
+ScrollTrigger.create({ trigger: '.split', start: 'top top', end: '+=200%', pin: true, scrub: .5, onUpdate: s => { gal.progress = s.progress * 2; const i = Math.round(s.progress * 2); if (i !== ct) { ct = i; tx.forEach((d, k) => gsap.to(d, { opacity: k === i ? 1 : 0, y: k === i ? 0 : 20, duration: .5 })); } } });
+addEventListener('resize', () => { gal.resize(); end.resize(); fit2(); });
+let last = performance.now(), sm = 0;
+gsap.ticker.add(t => { const now = performance.now(), dt = Math.max(Math.min((now - last) / 1000, .05), 1e-3); last = now;
+  [[gal, $('c3')], [end, $('c4')]].forEach(([f, c]) => visible(c) && f.update(t, dt));
+  if (visible(c2)) { sm += (dp - sm) * Math.min(1, dt * 3); U.uScan.value = Math.min(1, sm / .45); U.uFree.value = Math.max(0, (sm - .6) / .35); U.uT.value = t;
+    pts.rotation.y = t * .05 + sm * 1.2; $('gbn').textContent = Math.round(864116 * U.uScan.value).toLocaleString('it-IT');
+    $('free').textContent = U.uFree.value > 0 ? (40.2 * Math.min(1, U.uFree.value)).toFixed(1).replace('.', ',') + ' GB liberabili' : '';
+    const st = sm < .45 ? 0 : sm < .6 ? 1 : 2; if (st !== step) { step = st; $('sh').textContent = STEPS[st][0]; $('sp').textContent = STEPS[st][1]; gsap.fromTo('.side', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .5 }); }
+    r.render(sc, cam); } });
+window.__ready = true;
 </script>
-<script data-goatcounter="https://andreavacchini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
-</html>
+</body></html>

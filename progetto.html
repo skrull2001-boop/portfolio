@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progetto · Andrea Vacchini</title>
+<link rel="stylesheet" href="kit/base.css">
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+  .hero { position: relative; min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; padding: 0 6vw; overflow: hidden; }
+  .hero h1 { font-size: clamp(48px, 6.5vw, 110px); } .hero .lead { max-width: 520px; }
+  .vis { position: relative; aspect-ratio: 1024/640; border-radius: 22px; overflow: hidden; box-shadow: 0 40px 120px -40px var(--accg), 0 0 0 1px rgba(255,255,255,.1); }
+  .vis canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .vis.brainv { aspect-ratio: 1/1; box-shadow: none; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; max-width: 560px; }
+  .stats .glass { padding: 18px; } .stats b { display: block; font: 800 30px Sora; background: linear-gradient(90deg,#fff,var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; } .stats span { font-size: 13px; color: var(--mute); }
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0 6vw; max-width: 1300px; margin: 0 auto; }
+  .feats .glass b { font: 800 20px Sora; } .feats .glass p { color: var(--mute); margin-top: 10px; line-height: 1.55; font-size: 15px; }
+  .back { position: fixed; left: 5vw; bottom: 4vh; z-index: 12; font: 600 12px Sora; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); text-decoration: none; }
+  .end { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 6vw; }
+  @media (max-width: 850px) { .hero, .feats, .stats { grid-template-columns: 1fr; } .hero { padding-top: 90px; padding-bottom: 40px; } }
+</style>
+</head><body>
+<a class="back" href="./#tun">← Tutti i progetti</a>
+<nav class="nav"><span>Andrea Vacchini</span><span><a href="./#tun">Progetti</a><a href="#end">Contatti</a></span></nav>
+<main>
+  <section class="hero"><div><p class="eyebrow" id="k"></p><h1 data-reveal id="t"></h1><p class="lead" id="l"></p><div class="stats" id="st"></div></div><div class="vis" id="vis"><canvas id="cv"></canvas></div></section>
+  <section style="padding:12vh 0"><div class="feats" id="ft"></div></section>
+  <section class="end" id="end"><h2 data-reveal>Ti serve qualcosa di simile?</h2><p class="lead" style="margin:16px auto 0">Raccontami il passaggio che vuoi togliere: in 15 minuti capiamo se si può fare e quanto tempo ti fa risparmiare.</p><div class="btns" style="justify-content:center;margin-top:28px"><a class="btn" href="mailto:vacchiniandrea2001@gmail.com">Scrivimi</a><a class="btn ghost" href="./#tun">Altri progetti</a></div></section>
+</main>
+<script type="module">
+import { burn, brain, visible } from './kit/fx.js';
+import { smoothScroll, revealText } from './kit/dom.js';
+const { gsap, ScrollTrigger } = window; const $ = id => document.getElementById(id);
+const D = {
+  fatture: { acc: '#8b5cff', accg: 'rgba(139,92,255,.5)', k: 'Sanità · struttura ospedaliera vicino a Milano', t: 'Controllo fatture', l: "Abbina le fatture elettroniche XML agli ordini d'acquisto e mostra solo quello che non torna. Offline, anche su PC datati.", st: [['16.000', 'fatture gestite'], ['4.000', 'coppie di collaudo'], ['~2 ms', 'per fattura']], vis: 'burn', imgs: ['media/poster-fatture.jpg', 'media/fatture.jpg'],
+    ft: [['Solo le differenze', "Chi controlla guarda quello che non torna, non tutto l'elenco."], ['Offline', 'Funziona senza internet: i dati restano in struttura.'], ['Anche su PC datati', 'Leggero: gira sui computer che ci sono già in ufficio.']] },
+  cervelli: { acc: '#ff4fd8', accg: 'rgba(255,79,216,.45)', k: 'Servizio per aziende', t: 'Secondi cervelli', l: 'Un archivio collegato di progetti, clienti, decisioni e procedure, con agenti IA che lavorano su quei dati. La prova è il mio: un vault Obsidian e 12 agenti che preparano bozze, controlli e proposte.', st: [['12', 'agenti IA'], ['5', 'agenti nel kit di lancio'], ['1', 'persona che decide']], vis: 'brain',
+    ft: [['Tutto collegato', 'Progetti, clienti e procedure in note collegate tra loro, non sparse in cartelle.'], ['Agenti che lavorano', 'Preparano bozze, controlli e proposte sui vostri dati.'], ['Niente esce senza il tuo sì', 'Ogni azione passa da una persona prima di partire.']] },
+  strumenti: { acc: '#ffd27a', accg: 'rgba(255,210,122,.4)', k: 'Prototipi su misura', t: 'Strumenti piccoli', l: 'Prototipi che tolgono un passaggio che mangia ore, uno alla volta. Si parte da un problema vero e si arriva a uno strumento che si usa il giorno dopo.', st: [['1', 'passaggio alla volta'], ['su misura', 'per ogni azienda'], ['subito', 'in uso']], vis: 'burn', imgs: ['media/poster-strumenti.jpg', 'media/demo.jpg'],
+    ft: [['Un problema vero', 'Si parte da un passaggio che vi fa perdere tempo ogni settimana.'], ['Piccolo e veloce', 'Uno strumento semplice che fa una cosa e la fa bene.'], ['Si allarga dopo', 'Se funziona, si collega al resto, un pezzo alla volta.']] },
+};
+const key = new URLSearchParams(location.search).get('p') || 'fatture', d = D[key] || D.fatture;
+document.title = d.t + ' · Andrea Vacchini';
+document.body.style.setProperty('--acc', d.acc); document.body.style.setProperty('--accg', d.accg);
+$('k').textContent = d.k; $('t').textContent = d.t; $('l').textContent = d.l;
+$('st').innerHTML = d.st.map(([a, b]) => '<div class="glass"><b>' + a + '</b><span>' + b + '</span></div>').join('');
+$('ft').innerHTML = d.ft.map(([a, b]) => '<div class="glass"><b>' + a + '</b><p>' + b + '</p></div>').join('');
+smoothScroll(); revealText();
+gsap.from('.stats .glass, .feats .glass', { y: 30, opacity: 0, stagger: .08, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: '.stats', start: 'top 90%' } });
+let fx;
+if (d.vis === 'brain') { $('vis').classList.add('brainv'); fx = brain($('cv'), { offsetX: 0 }); fx.ask(10); const W = { v: 0 }; gsap.to(W, { v: 1, duration: 3, delay: .8, repeat: -1, repeatDelay: 2.5, onUpdate: () => fx.wave = W.v, onRepeat: () => fx.ask(10) }); }
+else { fx = burn($('cv'), { images: d.imgs }); const P = { v: 0 }; gsap.to(P, { v: 1, duration: 2.6, ease: 'power2.inOut', yoyo: true, repeat: -1, repeatDelay: 2.2, onUpdate: () => fx.progress = P.v }); }
+addEventListener('resize', () => fx.resize());
+let last = performance.now();
+gsap.ticker.add(t => { const now = performance.now(), dt = Math.max(Math.min((now - last) / 1000, .05), 1e-3); last = now; if (visible($('cv'))) fx.update(t, dt); });
+window.__ready = true;
+</script>
+</body></html>

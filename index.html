@@ -1,298 +1,141 @@
-<!DOCTYPE html>
-<html lang="it">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Andrea Vacchini · AI Automation Engineer</title>
-<meta name="description" content="Andrea Vacchini, AI Automation Engineer a Milano. Secondi cervelli aziendali con agenti IA, controllo fatture in uso, Orbita sul Microsoft Store, demo.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Andrea Vacchini · AI Automation Engineer">
-<meta property="og:description" content="Secondi cervelli aziendali con agenti IA, controllo fatture in uso, Orbita sul Microsoft Store, demo.">
-<meta property="og:image" content="https://skrull2001-boop.github.io/portfolio/og-image.png">
-<meta property="og:url" content="https://skrull2001-boop.github.io/portfolio/">
-<meta name="twitter:card" content="summary_large_image">
-
-<meta name="theme-color" content="#0b1020">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='7' y='42' font-family='Arial' font-weight='800' font-size='28' fill='%23eef0f6'%3EAV%3C/text%3E%3Crect x='49' y='35' width='7' height='7' rx='1.5' fill='%2322e3ff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('av-lang');if(l==='en'||l==='it')document.documentElement.lang=l;}catch(e){}</script>
-</head>
-<body>
-<a class="skip" href="#main" data-i18n="skip">Vai al contenuto</a>
-
-<!-- Sfondo vivo per tutta la pagina -->
-<canvas class="bg" id="bg" aria-hidden="true"></canvas>
-<div class="bg-fallback" aria-hidden="true"></div>
-<div class="bg-veil" aria-hidden="true"></div>
-
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-core">
-    <div class="intro-logo"><span>A</span><span>V</span><span class="il-dot"></span></div>
-    <div class="intro-bar"><i id="intro-bar"></i></div>
-    <div class="intro-meta mono"><b id="intro-n">000</b><b>Andrea Vacchini · portfolio</b></div>
-  </div>
-  <button type="button" class="intro-skip mono" id="intro-skip" data-i18n="intro.skip">Salta intro</button>
-</div>
-
-<div class="cursor" aria-hidden="true"><div class="c-dot"></div><div class="c-ring"></div></div>
-<div class="progress" aria-hidden="true"><i id="progress"></i></div>
-
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a href="#top" class="logo" aria-label="Andrea Vacchini, torna su">AV<em>.</em></a>
-    <nav class="nav-links" aria-label="Sezioni">
-      <a href="#lavori" data-sec="lavori" data-i18n="nav.work">Lavori</a>
-      <a href="#percorso" data-sec="percorso" data-i18n="nav.path">Percorso</a>
-      <a href="#contatti" data-sec="contatti" data-i18n="nav.contact2">Contatti</a>
-    </nav>
-    <button type="button" class="lang mono" id="lang" aria-label="Cambia lingua / Switch language"><span data-l="it">IT</span><span data-l="en">EN</span><i></i></button>
-    <a href="#contatti" class="nav-cta mag" data-i18n="nav.contact">Scrivimi</a>
-  </div>
-</header>
-
-<main id="main">
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="hero-txt">
-      <p class="kicker mono hr"><span class="k-dot"></span><span data-i18n="hero.kick">Andrea Vacchini · AI Automation Engineer · Milano</span></p>
-      <h1 class="split" data-i18n="hero.title">Porto l'IA nel <span class="grad">lavoro di ogni giorno.</span></h1>
-      <p class="hero-sub hr" data-i18n="hero.sub">6 anni di IT, 2 anni di progetti AI in produzione. Uso agenti come Claude Code per andare veloce: architettura, collaudo e rilascio sono miei.</p>
-      <div class="hero-cta hr">
-        <a href="#lavori" class="btn btn-solid mag"><span data-i18n="hero.cta">Guarda i lavori</span><i aria-hidden="true">↓</i></a>
-        <a href="cv/CV-Andrea-Vacchini-IT.pdf" class="btn btn-ghost mag cv-link" download><span data-i18n="hero.cv">Scarica il CV</span></a>
-      </div>
-      <p class="avail hr"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.avail">Disponibile anche all'estero · preavviso 1 mese</span></p>
-    </div>
-    <div class="hero-vis" id="deck-area">
-      <div class="deck" id="deck">
-        <figure class="card k1"><img src="img/fatture.jpg" width="1200" height="750" alt="Controllo fatture e ordini con dati illustrativi" data-i18n-alt="alt.inv"><figcaption class="mono"><span data-i18n="cap.inv">Controllo fatture</span></figcaption></figure>
-        <figure class="card k2"><img src="img/kit.jpg" width="1200" height="750" alt="Kit di lancio per un libro" data-i18n-alt="alt.kit"><figcaption class="mono"><span data-i18n="cap.kit">5 agenti · kit di lancio</span></figcaption></figure>
-        <figure class="card k3"><img class="orb-img" src="img/orbita-dark-it.jpg" width="1400" height="885" alt="Orbita: scansione del disco con 40,2 GB recuperabili" data-i18n-alt="alt.orb"><figcaption class="mono"><span>Orbita</span></figcaption></figure>
-        <figure class="card k4"><img src="img/rf.jpg" width="1200" height="500" alt="RispostaFacile, pagina iniziale" data-i18n-alt="alt.rf"><figcaption class="mono"><span>RispostaFacile</span></figcaption></figure>
-        <a class="card k5" href="ingenya/" aria-label="Ingenya: apri la pagina"><video src="ingenya/img/ingenya-loop.mp4" poster="ingenya/img/poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video><figcaption class="mono"><span>Ingenya · nuovo</span></figcaption></a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <div class="figs" id="figs">
-      <div class="fig"><p class="fig-n odo" data-to="12"><span class="sr">12</span></p><p class="fig-l" data-i18n="num.c">agenti IA, una persona che decide</p></div>
-      <div class="fig"><p class="fig-n odo" data-to="16000" data-pre="~"><span class="sr">~16.000</span></p><p class="fig-l" data-i18n="num.b">fatture gestite in una struttura ospedaliera</p></div>
-      <div class="fig"><p class="fig-n odo" data-to="864116"><span class="sr">864.116</span></p><p class="fig-l" data-i18n="num.a">file letti da Orbita in 20 secondi</p></div>
-      <div class="fig"><p class="fig-n odo" data-to="120" data-suf="+"><span class="sr">120+</span></p><p class="fig-l" data-i18n="num.d">bot di trading costruiti e testati</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LAVORI ============ -->
-<section class="sec" id="lavori">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow mono rv"><b>01</b><span data-i18n="w.eye">Lavori</span></p>
-      <h2 class="split" data-i18n="w.title">Cinque lavori, un filo: <span class="grad">l'IA dentro il lavoro vero.</span></h2>
-    </div>
-
-    <div class="grid">
-      <!-- Ingenya -->
-      <article class="wn dark s12" id="cervello">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono" data-i18n="cb.bar">ingenya · IA locale, niente cloud</span><b class="badge-live mono"><i></i><span data-i18n="cb.new">nuovo</span></b></div>
-          <div class="wn-pad cb">
-            <div class="cb-txt">
-              <p class="eyebrow mono"><span data-i18n="cb.eye">Prodotto · per ogni impresa e mestiere</span></p>
-              <h3 class="wn-h" data-i18n="cb.title">Ingenya. <span class="grad">L'IA fatta per la tua azienda, con la tua azienda.</span></h3>
-              <p data-i18n="cb.lead">Non serve stravolgere l'azienda per usare l'IA: le basta un cervello. Ingenya legge le note che l'azienda ha già (cartelle Obsidian, file di testo) e risponde come un collega, per qualsiasi impresa o mestiere. Ogni risposta mostra la nota da cui viene, con il pezzo evidenziato. Gira tutto sul PC: i documenti non escono e non c'è un abbonamento all'IA.</p>
-              <ul class="cb-feat">
-                <li data-i18n="cb.f1">Numeri e codici controllati sulle note prima di mostrarli. Se un dato non c'è, lo dice.</li>
-                <li data-i18n="cb.f2">Progetti con passi da spuntare, giornata e scadenze, archivio, mappa 3D delle note e ricerca con Ctrl K.</li>
-                <li data-i18n="cb.f3">Password e codici nascosti in automatico nelle risposte.</li>
-                <li data-i18n="cb.f4">Un nucleo già completo, pensato per crescere: dal piccolo ufficio alle aziende più grandi, per ogni settore. Più sedi e utenti con permessi sono il prossimo passo.</li>
-              </ul>
-              <div class="kpis">
-                <div><p class="kpi-n"><span class="count" data-to="56">56</span>/57</p><p class="kpi-l" data-i18n="cb.k1">giuste su domande mai viste</p></div>
-                <div><p class="kpi-n"><span class="count" data-to="10000">10.000</span></p><p class="kpi-l" data-i18n="cb.k2">note, pagine sotto 0,5 s</p></div>
-                <div><p class="kpi-n"><span class="count" data-to="20">20</span></p><p class="kpi-l" data-i18n="cb.k3">persone insieme senza perdere dati</p></div>
-              </div>
-              <a class="arrow-link mag" href="ingenya/"><span data-i18n="cb.link">Scopri Ingenya</span><i aria-hidden="true">→</i></a>
-              <p class="cb-limit" data-i18n="cb.limit">Su 57 domande mai viste ne ha sbagliata una sola: per questo accanto a ogni risposta resta la fonte, da controllare in un secondo.</p>
-              <ul class="tags mono"><li data-i18n="cb.t1">Ollama · Qwen3 8B</li><li data-i18n="cb.t2">ricerca ibrida bge-m3 + FTS5</li><li data-i18n="cb.t3">Python</li><li data-i18n="cb.t4">offline</li></ul>
-            </div>
-            <div class="cb-vis">
-              <span class="shot hx"><span class="shot-img still"><img src="img/cervello-risposta.webp" width="1200" height="750" loading="lazy" alt="Ingenya: pagina iniziale con la mappa 3D delle note, azienda di esempio inventata" data-i18n-alt="alt.cb"></span><span class="glare"></span></span>
-              <div class="cb-thumbs">
-                <img src="img/cervello-progetti.webp" width="720" height="450" loading="lazy" alt="Risposta su una commessa con la nota di origine evidenziata" data-i18n-alt="alt.cb2">
-                <img src="img/cervello-scuro.webp" width="720" height="450" loading="lazy" alt="Giornata in tema scuro" data-i18n-alt="alt.cb3">
-              </div>
-              <p class="note" data-i18n="cb.note">Schermate dalla demo: l'azienda è inventata, il programma no.</p>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Secondi cervelli -->
-      <article class="wn light s7" id="cervelli">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono">secondo-cervello · vault Obsidian</span></div>
-          <div class="wn-pad brain">
-            <div class="brain-txt">
-              <p class="eyebrow mono"><span data-i18n="br.eye">Servizio · secondi cervelli e AI aziendale</span></p>
-              <h3 class="wn-h" data-i18n="br.title">Costruisco il secondo cervello della tua azienda <span class="grad-d">e la sua AI.</span></h3>
-              <p data-i18n="br.lead">Un archivio collegato di progetti, clienti, decisioni e procedure, con agenti IA che lavorano su quei dati. La prova è il mio: un vault Obsidian e 12 agenti che preparano bozze, controlli e proposte.</p>
-              <p class="yes"><span class="yes-dot">✓</span><span data-i18n="br.yes">Niente esce senza il mio sì.</span></p>
-            </div>
-            <div class="orbit" id="graph">
-              <svg class="orbit-svg" id="graph-lines" viewBox="0 0 300 300" aria-hidden="true"></svg>
-              <div class="vault"><p class="mono">vault</p><p class="vault-t">Obsidian</p></div>
-              <ol class="nodes" id="nodes" aria-hidden="true"></ol>
-            </div>
-          </div>
-          <ol class="roles mono" id="roles">
-            <li data-i18n="ag.1">coordinamento</li><li data-i18n="ag.2">commerciale</li><li data-i18n="ag.3">progetti</li><li data-i18n="ag.4">sviluppo</li><li data-i18n="ag.5">qualità</li><li data-i18n="ag.6">rischi</li><li data-i18n="ag.7">amministrazione</li><li data-i18n="ag.8">ricerca</li><li data-i18n="ag.9">carriera</li><li data-i18n="ag.10">marketing</li><li data-i18n="ag.11">tecnologia</li><li data-i18n="ag.12">business</li>
-          </ol>
-        </div>
-      </article>
-
-      <!-- Fatture -->
-      <article class="wn dark s5" id="fatture">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono">controllo-fatture</span><b class="badge-live mono"><i></i><span data-i18n="inv.use">in uso</span></b></div>
-          <div class="wn-pad">
-            <p class="eyebrow mono"><span data-i18n="inv.eye">Sanità · struttura ospedaliera vicino a Milano</span></p>
-            <h3 class="wn-h" data-i18n="inv.title">Fatture e ordini. <span class="grad">Solo le differenze.</span></h3>
-            <p data-i18n="inv.lead">Abbina le fatture elettroniche XML agli ordini d'acquisto e mostra solo quello che non torna. Offline, anche su PC datati.</p>
-            <div class="flow" id="flow" role="img" aria-label="Animazione: le righe uguali si spengono, restano accese le differenze (dati illustrativi)" data-i18n-aria="inv.aria">
-              <div class="flow-head mono"><span data-i18n="inv.h1">Fattura</span><span data-i18n="inv.h3">Importo</span><span data-i18n="inv.h4">Esito</span></div>
-              <div class="flow-win"><div class="flow-track" id="flow-track"></div><div class="scanner" aria-hidden="true"></div></div>
-            </div>
-            <div class="kpis">
-              <div><p class="kpi-n"><span class="count" data-to="4000">4.000</span></p><p class="kpi-l" data-i18n="inv.s1">coppie di collaudo</p></div>
-              <div><p class="kpi-n"><span class="pre">~</span><span class="count" data-to="16000">16.000</span></p><p class="kpi-l" data-i18n="inv.s2">fatture gestite</p></div>
-              <div><p class="kpi-n"><span class="pre">~</span><span class="count" data-to="2">2</span> ms</p><p class="kpi-l" data-i18n="inv.s3">per fattura</p></div>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Orbita -->
-      <article class="wn dark s5" id="orbita">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono">orbita · Microsoft Store</span></div>
-          <div class="wn-pad">
-            <p class="eyebrow mono"><span data-i18n="orb.eye">App · Windows e Android</span></p>
-            <h3 class="wn-h" data-i18n="orb.title">Orbita. <span class="grad">Libera spazio su PC e smartphone.</span></h3>
-            <a class="shot hx" href="https://skrull2001-boop.github.io/portfolio/orbita/" target="_blank" rel="noopener" aria-label="Apri la pagina di Orbita" data-i18n-aria="orb.aria"><span class="shot-img still"><img class="orb-img" src="img/orbita-dark-it.jpg" width="1400" height="885" loading="lazy" alt="Orbita: scansione del disco con 40,2 GB recuperabili" data-i18n-alt="alt.orb"></span><span class="glare"></span></a>
-            <div class="kpis">
-              <div><p class="kpi-n"><span class="count" data-to="864116">864.116</span></p><p class="kpi-l" data-i18n="orb.k1">file letti in 20 s</p></div>
-              <div><p class="kpi-n"><span class="count" data-to="40.2" data-dec="1">40,2</span> GB</p><p class="kpi-l" data-i18n="orb.k2">recuperabili</p></div>
-            </div>
-            <p data-i18n="orb.lead">Pubblicata sul Microsoft Store (Electron). Su Android con React Native/Expo e un modulo nativo Kotlin, in test chiuso su Google Play.</p>
-            <ul class="tags mono"><li data-i18n="orb.t1">6 lingue</li><li data-i18n="orb.t2">prezzi per paese</li><li data-i18n="orb.t3">pagamento unico</li><li data-i18n="orb.t4">licenze Ed25519</li></ul>
-            <a class="arrow-link mag" href="https://skrull2001-boop.github.io/portfolio/orbita/" target="_blank" rel="noopener"><span data-i18n="orb.link">Vedi Orbita</span><i aria-hidden="true">→</i></a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Demo e altri lavori -->
-      <article class="wn light s7" id="demo">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono" data-i18n="w.bar">demo · da aprire</span></div>
-          <div class="wn-pad">
-            <p class="eyebrow mono"><span data-i18n="w.eye2">Demo e altri lavori</span></p>
-            <h3 class="wn-h" data-i18n="w.title2">Strumenti piccoli, <span class="grad-d">tutti provabili.</span></h3>
-            <div class="tiles">
-              <a class="tile hx" href="https://skrull2001-boop.github.io/portfolio/rispostafacile/" target="_blank" rel="noopener">
-                <span class="t-img"><img src="img/rf-full.jpg" width="1200" height="3867" loading="lazy" alt="" ></span>
-                <span class="t-name">RispostaFacile</span><span class="t-line" data-i18n="w.rf">Bozze di risposta alle email, per studi commercialisti</span>
-              </a>
-              <a class="tile hx" href="https://skrull2001-boop.github.io/portfolio/gympage/" target="_blank" rel="noopener">
-                <span class="t-img"><img src="img/gp-full.jpg" width="1200" height="3583" loading="lazy" alt=""></span>
-                <span class="t-name">GymPage</span><span class="t-line" data-i18n="w.gp">Siti per palestre · Lighthouse 100/100</span>
-              </a>
-              <a class="tile hx" href="https://skrull2001-boop.github.io/portfolio/kit-lancio/" target="_blank" rel="noopener">
-                <span class="t-img"><img src="img/kit-full.jpg" width="1200" height="2098" loading="lazy" alt=""></span>
-                <span class="t-name" data-i18n="w.kit.t">Kit di lancio</span><span class="t-line" data-i18n="w.kit">5 agenti, 8 materiali, un pomeriggio</span>
-              </a>
-              <div class="tile hx">
-                <a class="t-img still" href="https://skrull2001-boop.github.io/portfolio/demo/amianto/" target="_blank" rel="noopener" aria-label="Demo cantieri amianto" data-i18n-aria="w.dm.aria"><img src="img/demo.jpg" width="1200" height="750" loading="lazy" alt=""></a>
-                <span class="t-name" data-i18n="w.dm.t">Gestionali per mestieri</span>
-                <span class="t-links"><a href="https://skrull2001-boop.github.io/portfolio/demo/amianto/" target="_blank" rel="noopener" data-i18n="w.dm.1">amianto</a><a href="https://skrull2001-boop.github.io/portfolio/demo/domotica/" target="_blank" rel="noopener" data-i18n="w.dm.2">domotica</a><a href="https://skrull2001-boop.github.io/portfolio/demo/nautica/" target="_blank" rel="noopener" data-i18n="w.dm.3">nautica</a></span>
-              </div>
-              <div class="tile num hx">
-                <span class="t-big"><span class="count" data-to="2800">2.800</span>+</span>
-                <span class="t-name">Lead pipeline</span><span class="t-line" data-i18n="w.lp">Attività locali trovate da fonti pubbliche, con bozza di sito e messaggio. Lo rivedo e lo invio io.</span>
-              </div>
-              <div class="tile num hx">
-                <span class="t-big"><span class="count" data-to="120">120</span>+</span>
-                <span class="t-name">Trading Lab</span><span class="t-line" data-i18n="w.tl">Bot costruiti e testati, con controllo anti-lookahead.</span>
-              </div>
-            </div>
-            <p class="note" data-i18n="w.note">Kit di lancio: prototipo indipendente, non affiliato al Gruppo Mondadori. Gestionali: 3 demo con dati inventati.</p>
-          </div>
-        </div>
-      </article>
-
-      <!-- Percorso + stack -->
-      <article class="wn dark s12" id="percorso">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono" data-i18n="p.bar">percorso · stack</span></div>
-          <div class="wn-pad path">
-            <div class="path-a">
-              <p class="eyebrow mono"><b>02</b><span data-i18n="p.eye">Percorso</span></p>
-              <h3 class="wn-h" data-i18n="p.title">Prima le reti e i sistemi. <span class="grad">Poi l'IA.</span></h3>
-              <p data-i18n="p.lead">Sei anni di IT sul campo: per questo quello che costruisco regge anche fuori dalla demo.</p>
-              <p class="eyebrow mono st-h"><span>Stack</span></p>
-              <ul class="chips mono">
-                <li>Python</li><li>FastAPI</li><li data-i18n="st.api">API Claude · OpenAI · Gemini</li><li>RAG</li><li data-i18n="st.agents">agenti multi-agente</li><li>Electron</li><li>React Native / Expo</li><li>Kotlin</li><li>SQL Server</li><li>SQLite</li><li>Supabase</li><li>Stripe</li><li>Git</li><li>Microsoft 365</li><li data-i18n="st.net">reti LAN / WLAN</li>
-              </ul>
-            </div>
-            <ol class="tl" id="tl">
-              <li class="tl-i"><span class="tl-d mono" data-i18n="p.1.d">02/2025 – oggi</span><span class="tl-r">AI Automation Specialist</span><span class="tl-c" data-i18n="p.1.c">Studio Vacchini · freelance</span></li>
-              <li class="tl-i"><span class="tl-d mono" data-i18n="p.2.d">11/2024 – oggi</span><span class="tl-r">IT Infrastructure Specialist &amp; Coordinator</span><span class="tl-c" data-i18n="p.2.c">Mytec · reti e dispositivi per catene di ristorazione in tutta Italia</span></li>
-              <li class="tl-i"><span class="tl-d mono">10/2023 – 10/2024</span><span class="tl-r" data-i18n="p.3.t">Tecnico fibra ottica FTTH</span><span class="tl-c">CF Impianti</span></li>
-              <li class="tl-i"><span class="tl-d mono">05/2023 – 10/2023</span><span class="tl-r" data-i18n="p.4.t">Consulente digitalizzazione Microsoft 365</span><span class="tl-c">Synsphere Italia</span></li>
-              <li class="tl-i"><span class="tl-d mono">10/2020 – 04/2023</span><span class="tl-r" data-i18n="p.5.t">SQL e Help Desk</span><span class="tl-c">4Service Solution</span></li>
-              <li class="tl-i"><span class="tl-d mono">2020</span><span class="tl-r" data-i18n="p.6.t">Diploma perito informatica e telecomunicazioni</span><span class="tl-c">ITIS Lagrange · Milano</span></li>
-            </ol>
-          </div>
-        </div>
-      </article>
-
-      <!-- Contatti -->
-      <article class="wn light s12" id="contatti">
-        <div class="wn-body">
-          <div class="wn-bar"><i></i><i></i><i></i><span class="mono" data-i18n="c.bar">contatti</span></div>
-          <div class="wn-pad contact">
-            <div>
-              <p class="eyebrow mono"><b>03</b><span data-i18n="c.eye">Contatti</span></p>
-              <h3 class="wn-h big" data-i18n="c.title">Hai un passaggio che mangia ore? <span class="grad-d">Parliamone.</span></h3>
-            </div>
-            <div class="acts">
-              <div class="act"><p class="act-t" data-i18n="c.1.t">Scarica il CV</p><p class="act-links"><a class="pill mag" href="cv/CV-Andrea-Vacchini-IT.pdf" download>Italiano</a><a class="pill mag" href="cv/CV-Andrea-Vacchini-EN.pdf" download>English</a></p></div>
-              <div class="act"><p class="act-t" data-i18n="c.2.t">Scrivimi</p><p class="act-links"><a class="pill mag" href="mailto:vacchiniandrea2001@gmail.com">Email</a><a class="pill mag" href="https://wa.me/393312510052" target="_blank" rel="noopener">WhatsApp</a><a class="pill mag" href="https://www.linkedin.com/in/andrea-vacchini-it" target="_blank" rel="noopener">LinkedIn</a></p></div>
-              <div class="act"><p class="act-t" data-i18n="c.3.t">Chiedi un progetto</p><p class="act-links"><a class="pill pill-solid mag" id="ask" href="mailto:vacchiniandrea2001@gmail.com?subject=Progetto%20per%20la%20mia%20azienda"><span data-i18n="c.3.b">Scrivi la richiesta</span> →</a></p></div>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <footer class="foot mono">
-      <span>© 2026 Andrea Vacchini · Milano</span>
-      <a href="mailto:vacchiniandrea2001@gmail.com">vacchiniandrea2001@gmail.com</a>
-    </footer>
-  </div>
-</section>
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andrea Vacchini · Porto l'IA nel lavoro di ogni giorno</title>
+<link rel="stylesheet" href="kit/base.css">
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+  #intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #03040a; }
+  #intro .term { font: 500 clamp(13px, 1.1vw, 16px)/1.8 ui-monospace, Consolas, monospace; color: #9fb4ff; width: min(640px, 86vw); white-space: pre; }
+  #intro .term .ok { color: var(--cyan); } #intro .term .hl { color: #fff; }
+  #intro .count { position: absolute; right: 5vw; bottom: 4vh; font: 800 clamp(80px, 13vw, 210px)/1 Sora; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
+  #intro .barx { position: absolute; left: 5vw; bottom: 6vh; width: 30vw; height: 2px; background: rgba(255,255,255,.1); } #intro .barx i { display: block; height: 100%; width: 0; background: linear-gradient(90deg,var(--cyan),var(--violet)); }
+  .curtain { position: fixed; left: 0; right: 0; height: 50.5vh; z-index: 49; background: #03040a; } .curtain.t { top: 0; } .curtain.b { bottom: 0; }
+  .hero { position: relative; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  #fluid { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  .hero > :not(canvas) { position: relative; z-index: 2; pointer-events: none; } .hero .btns { pointer-events: auto; justify-content: center; }
+  .big { font: 800 clamp(64px, 12.5vw, 220px)/.86 Sora; letter-spacing: -.05em; } .big .ch { display: inline-block; }
+  .cue { position: absolute !important; bottom: 4vh; left: 50%; transform: translateX(-50%); font: 600 11px Sora; letter-spacing: .3em; color: rgba(255,255,255,.45); }
+  #tun { position: relative; height: 760vh; } #tun .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  #tc { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .card { position: absolute; z-index: 3; left: 6vw; bottom: 9vh; width: min(460px, 86vw); padding: 26px 28px; border-radius: 22px; background: rgba(8,11,28,.62); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(16px); }
+  .card .n { font: 800 13px Sora; letter-spacing: .25em; color: var(--cyan); } .card h2 { font-size: clamp(36px, 3.6vw, 60px); margin-top: 8px; }
+  .card p { color: var(--mute); margin-top: 10px; line-height: 1.55; }
+  .card .st { display: flex; gap: 22px; margin-top: 18px; flex-wrap: wrap; } .card .st div b { display: block; font: 800 24px Sora; background: linear-gradient(90deg,#fff,var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; } .card .st div span { font-size: 12px; color: var(--mute); }
+  .card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; } .card .tags i { font: 600 10px Sora; letter-spacing: .12em; text-transform: uppercase; font-style: normal; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); color: rgba(255,255,255,.75); }
+  .card .open { display: inline-flex; margin-top: 20px; padding: 13px 22px; border-radius: 999px; background: var(--ink); color: var(--night); font: 700 14px Sora; text-decoration: none; }
+  .chap { position: absolute; z-index: 3; left: 50%; bottom: 3.2vh; transform: translateX(-50%); display: flex; gap: 26px; }
+  .chap a { font: 600 12px Sora; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.35); text-decoration: none; transition: color .3s; } .chap a.on { color: #fff; } .chap a.on::after { content: ' —'; color: var(--cyan); }
+  .counter { position: absolute; z-index: 2; right: 4vw; top: 9vh; font: 800 clamp(70px, 9vw, 150px) Sora; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.25); }
+  .tun-title { position: absolute; z-index: 3; left: 6vw; top: 12vh; } .tun-title h2 { font-size: clamp(30px, 3vw, 48px); }
+  .navbtns { position: absolute; z-index: 4; right: 4vw; bottom: 9vh; display: flex; gap: 10px; }
+  .navbtns button { width: 56px; height: 56px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: rgba(8,11,28,.55); backdrop-filter: blur(10px); color: #fff; font: 600 20px Sora; cursor: pointer; transition: background .3s, transform .3s; }
+  .navbtns button:hover { background: rgba(34,227,255,.18); transform: scale(1.08); }
+  .hint { position: absolute; z-index: 3; left: 50%; top: 13vh; transform: translateX(-50%); font: 600 11px Sora; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.5); transition: opacity .6s; }
+  .end { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 6vw; background: radial-gradient(70% 60% at 50% 60%, #15204d, #05060f 70%); }
+  @media (max-width: 800px) { .chap, .counter { display: none; } .card { bottom: 3vh; padding: 16px 18px; left: 4vw !important; right: 4vw !important; width: auto; } .card p, .card .tags { display: none; } .card h2 { font-size: 30px; } .card .st { margin-top: 10px; gap: 16px; } .card .st div b { font-size: 20px; } .card .open { margin-top: 12px; padding: 11px 18px; } .tun-title { top: 9vh; } }
+</style>
+</head><body>
+<div id="intro"><div class="term" id="term"></div><div class="count" id="cnt">0</div><div class="barx"><i id="bx"></i></div></div>
+<div class="curtain t"></div><div class="curtain b"></div>
+<nav class="nav"><span>Andrea Vacchini</span><span><a href="#tun">Progetti</a><a href="#end">Contatti</a></span></nav>
+<main>
+  <section class="hero"><canvas id="fluid"></canvas><p class="eyebrow">AI Automation Engineer · Milano</p><div class="big" id="big">ANDREA<br>VACCHINI</div><p class="lead" style="margin:22px auto 0">Porto l'IA nel lavoro di ogni giorno. 6 anni di IT, 2 anni di progetti AI in produzione.</p><div class="btns" style="margin-top:30px"><a class="btn" href="#tun">Entra nei progetti</a><a class="btn ghost" href="#">Scarica il CV</a></div><div class="cue">MUOVI IL MOUSE · SCORRI</div></section>
+  <section id="tun"><div class="stick"><canvas id="tc"></canvas>
+    <div class="tun-title"><p class="eyebrow">Progetti</p><h2>Cinque lavori, un filo</h2></div>
+    <div class="chap" id="chap"></div><div class="counter" id="ctr">01</div>
+    <div class="navbtns"><button id="prev" aria-label="Progetto precedente">←</button><button id="next" aria-label="Progetto successivo">→</button></div><div class="hint" id="hint">Scorri, usa le frecce o clicca un progetto</div>
+    <div class="card" id="card"><span class="n" id="cn"></span><h2 id="ch"></h2><p id="cp"></p><div class="st" id="cs"></div><div class="tags" id="ctg"></div><a class="open" id="co" href="#">Vai al sito →</a></div>
+  </div></section>
+  <section class="end" id="end"><p class="eyebrow">Contatti</p><h2 data-reveal>Hai un passaggio che mangia ore?</h2><p class="lead" style="margin:18px auto 0">Parliamone: in 15 minuti capiamo se l'IA ti fa risparmiare tempo davvero. Disponibile anche all'estero.</p><div class="btns" style="justify-content:center;margin-top:30px"><a class="btn mag" href="mailto:vacchiniandrea2001@gmail.com">Scrivimi</a><a class="btn ghost mag" href="https://www.linkedin.com/in/andrea-vacchini-it">LinkedIn</a></div></section>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/aurora.js"></script>
-<script src="js/main.js"></script>
-</body>
-</html>
+<script src="vendor/fluid/fluid-lab.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import { smoothScroll, revealText } from './kit/dom.js';
+const { gsap, ScrollTrigger } = window; const $ = id => document.getElementById(id);
+// intro
+const lines = [['&gt; avvio portfolio --andrea-vacchini', ''], ['  ingenya ................ ', 'online'], ['  orbita ................. ', 'microsoft store'], ['  controllo fatture ...... ', '16.000 fatture'], ['  secondi cervelli ....... ', '12 agenti'], ['&gt; apro il portfolio di <span class="hl">Andrea Vacchini</span>', '']];
+const tl = gsap.timeline();
+lines.forEach(([t, ok]) => tl.call(() => { const d = document.createElement('div'); d.innerHTML = t + (ok ? '<span class="ok">' + ok + '</span>' : ''); $('term').appendChild(d); gsap.from(d, { opacity: 0, x: -10, duration: .25 }); }, null, '+=0.26'));
+const c = { v: 0 }; tl.to(c, { v: 100, duration: 2.1, ease: 'power2.inOut', onUpdate: () => { $('cnt').textContent = Math.round(c.v); $('bx').style.width = c.v + '%'; } }, .2);
+tl.to('#intro', { opacity: 0, duration: .35 }, '+=0.15').set('#intro', { display: 'none' })
+  .to('.curtain.t', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '<').to('.curtain.b', { yPercent: 100, duration: 1.1, ease: 'expo.inOut' }, '<');
+const big = $('big'); big.innerHTML = big.innerHTML.split('<br>').map(w => [...w].map(ch => '<span class="ch">' + ch + '</span>').join('')).join('<br>');
+tl.from('#big .ch', { opacity: 0, x: () => gsap.utils.random(-600, 600), y: () => gsap.utils.random(-400, 400), rotate: () => gsap.utils.random(-180, 180), scale: 3, filter: 'blur(14px)', duration: 1.4, ease: 'expo.out', stagger: .03 }, '-=0.8');
+tl.call(() => { smoothScroll(); revealText(); });
+gsap.to('#big', { yPercent: 35, opacity: 0, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+// tunnel
+const P = [
+  { img: 'media/poster-ingenya.jpg', n: '01 · Prodotto', t: 'Ingenya', p: "L'IA che legge i documenti dell'azienda e risponde come un collega, mostrando sempre la fonte. Gira sui computer dell'azienda.", st: [['56/57', 'domande mai viste'], ['10.000', 'note lette'], ['20', 'persone insieme']], tags: ['Python', 'Ollama', 'RAG', 'offline'], href: 'ingenya/', c: '#22e3ff' },
+  { img: 'media/poster-orbita.jpg', n: '02 · App', t: 'Orbita', p: 'Libera spazio su PC e Android: vedi cosa riempie il disco e pulisci in sicurezza. Pubblicata sul Microsoft Store.', st: [['864.116', 'file in 20 s'], ['40,2 GB', 'recuperabili'], ['6', 'lingue']], tags: ['Electron', 'React Native', 'Kotlin'], href: 'orbita/', c: '#ff7a2b' },
+  { img: 'media/poster-fatture.jpg', n: '03 · Sanità', t: 'Controllo fatture', p: "Abbina le fatture elettroniche XML agli ordini d'acquisto e mostra solo quello che non torna. Offline, anche su PC datati.", st: [['16.000', 'fatture'], ['4.000', 'coppie di collaudo'], ['~2 ms', 'per fattura']], tags: ['XML FatturaPA', 'Electron'], href: 'progetto.html?p=fatture', c: '#8b5cff' },
+  { img: 'media/poster-cervelli.jpg', n: '04 · Servizio', t: 'Secondi cervelli', p: 'Un archivio collegato di progetti, clienti e procedure, con agenti IA che lavorano su quei dati. Niente esce senza il tuo sì.', st: [['12', 'agenti'], ['5', 'nel kit di lancio']], tags: ['Obsidian', 'agenti IA'], href: 'progetto.html?p=cervelli', c: '#ff4fd8' },
+  { img: 'media/poster-strumenti.jpg', n: '05 · Demo', t: 'Strumenti piccoli', p: 'Prototipi che tolgono un passaggio che mangia ore, uno alla volta.', st: [['1', 'passaggio alla volta']], tags: ['prototipi'], href: 'progetto.html?p=strumenti', c: '#ffd27a' },
+];
+$('chap').innerHTML = P.map((p, i) => '<a href="#" data-i="' + i + '">' + p.t + '</a>').join('');
+const tc = $('tc'), r = new THREE.WebGLRenderer({ canvas: tc, antialias: true }); r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.setClearColor('#05060f', 1);
+const scene = new THREE.Scene(); scene.fog = new THREE.Fog('#070a1c', 12, 56);
+// nebulosa animata dietro alla scena, colorata dal progetto attivo
+r.autoClear = false;
+const bgS = new THREE.Scene(), bgC = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+const BU = { uT: { value: 0 }, uA: { value: new THREE.Color('#22e3ff') }, uR: { value: new THREE.Vector2(1, 1) }, uZ: { value: 0 } };
+bgS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: BU, depthWrite: false, vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=vec4(position,1.); }',
+  fragmentShader: `precision highp float; varying vec2 v; uniform float uT,uZ; uniform vec3 uA; uniform vec2 uR;
+  float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+  float fbm(vec2 p){ float s=0.,a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p=p*2.02+vec2(3.1,1.7); a*=.5; } return s; }
+  void main(){ vec2 p=(v-.5)*vec2(uR.x/uR.y,1.)*2.; float t=uT*.05+uZ*.01; vec2 q=vec2(fbm(p*1.2+t),fbm(p*1.2-t+5.)); float f=fbm(p*1.4+q*1.8+t);
+    vec3 c=vec3(.025,.03,.075); c=mix(c,uA*.55,smoothstep(.45,.95,f)*.65); c=mix(c,vec3(.45,.3,1.)*.5,smoothstep(.55,1.,q.x*f*1.4)*.5);
+    float vig=smoothstep(1.6,.2,length(p*vec2(.7,1.))); c*=.55+.6*vig; gl_FragColor=vec4(c,1.); }` })));
+const haloTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(.4, 'rgba(255,255,255,.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+const cam = new THREE.PerspectiveCamera(55, 1, .1, 200);
+const GAP = 16, planes = [], L = new THREE.TextureLoader();
+P.forEach((p, i) => {
+  const tex = L.load(p.img); tex.colorSpace = THREE.SRGBColorSpace; const side = i % 2 ? 1 : -1, g = new THREE.Group(); g.userData = {};
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(9.9, 6.45), new THREE.MeshBasicMaterial({ color: p.c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); glow.position.z = -.15;
+  const frame = new THREE.Mesh(new THREE.PlaneGeometry(9.12, 5.75), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .12 })); frame.position.z = -.05;
+  const img = new THREE.Mesh(new THREE.PlaneGeometry(9, 5.625), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(17, 12), new THREE.MeshBasicMaterial({ map: haloTex, color: p.c, transparent: true, opacity: .0, depthWrite: false, blending: THREE.AdditiveBlending })); halo.position.z = -1.2;
+  g.add(halo, glow, frame, img); g.userData.halo = halo; g.position.set(side * 6.3, (i % 3 - 1) * .5, -i * GAP - 12); g.rotation.y = -side * .3; Object.assign(g.userData, { side, img, frame, glow, i });
+  scene.add(g); planes.push(g);
+});
+const rings = []; for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(10 + (i % 3) * .4, .02, 6, 160), new THREE.MeshBasicMaterial({ color: '#22e3ff', transparent: true, opacity: .3 })); m.position.z = -i * 4 - 4; scene.add(m); rings.push(m); }
+const SN = 700, sp = new Float32Array(SN * 6), sd = [...Array(SN)].map(() => { const a = Math.random() * 6.283, rr = 6 + Math.random() * 9; return { x: Math.cos(a) * rr, y: Math.sin(a) * rr, z: -Math.random() * (GAP * P.length + 30) }; });
+const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+const scol = new Float32Array(SN * 6), PALS = ['#22e3ff', '#8b5cff', '#ff4fd8', '#9fb4ff'].map(c => new THREE.Color(c)); for (let k = 0; k < SN; k++) { const c = PALS[k % 4]; scol.set([c.r, c.g, c.b, c.r * .1, c.g * .1, c.b * .1], k * 6); } sg.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+scene.add(new THREE.LineSegments(sg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .8, blending: THREE.AdditiveBlending })));
+const dg = new THREE.BufferGeometry(), da = new Float32Array(9000); for (let k = 0; k < 9000; k += 3) { da[k] = (Math.random() - .5) * 40; da[k + 1] = (Math.random() - .5) * 40; da[k + 2] = -Math.random() * 110; } dg.setAttribute('position', new THREE.BufferAttribute(da, 3));
+scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: '#22e3ff', size: .05, transparent: true, opacity: .6 })));
+const res = () => { r.setSize(tc.clientWidth, tc.clientHeight, false); cam.aspect = tc.clientWidth / tc.clientHeight; const portrait = cam.aspect < 1; cam.fov = portrait ? 70 : 55; cam.updateProjectionMatrix(); planes.forEach(g => { g.position.x = g.userData.side * (portrait ? 1.1 : 6.3); g.scale.setScalar(portrait ? .5 : 1); g.userData.base = portrait ? .5 : 1; }); }; res(); addEventListener('resize', res);
+let target = 0, z = 6, cur = -1, mx = 0, my = 0, lx = 0, lastZ = 6, vel = 0;
+const tunST = ScrollTrigger.create({ trigger: '#tun', start: 'top top', end: 'bottom bottom', onUpdate: s => { target = s.progress; if (s.progress > .02) document.getElementById('hint').style.opacity = 0; }, snap: { snapTo: 1 / (P.length - 1), duration: { min: .3, max: .8 }, delay: .15, ease: 'power2.inOut' } });
+const goTo = i => { i = Math.max(0, Math.min(P.length - 1, i)); window.scrollTo({ top: tunST.start + (tunST.end - tunST.start) * (i / (P.length - 1)), behavior: 'smooth' }); };
+document.getElementById('prev').addEventListener('click', () => goTo(cur - 1)); document.getElementById('next').addEventListener('click', () => goTo(cur + 1));
+addEventListener('keydown', e => { const b = document.getElementById('tc').getBoundingClientRect(); if (b.top > 10 || b.bottom < innerHeight - 10) return; if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(cur + 1); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(cur - 1); } });
+addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+document.querySelectorAll('#chap a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(+a.dataset.i); }));
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let hover = -1;
+tc.addEventListener('pointermove', e => { const b = tc.getBoundingClientRect(); ndc.set((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height * 2 - 1)); ray.setFromCamera(ndc, cam); const hit = ray.intersectObjects(planes.map(p => p.userData.img))[0]; hover = hit ? planes.find(p => p.userData.img === hit.object).userData.i : -1; tc.style.cursor = hover >= 0 ? 'pointer' : 'default'; });
+tc.addEventListener('click', () => { if (hover >= 0) location.href = P[hover].href; });
+const show = i => { const p = P[i]; $('cn').textContent = p.n; $('ch').textContent = p.t; $('cp').textContent = p.p; $('cs').innerHTML = p.st.map(([a, b]) => '<div><b>' + a + '</b><span>' + b + '</span></div>').join(''); $('ctg').innerHTML = p.tags.map(t => '<i>' + t + '</i>').join(''); $('co').href = p.href; const right = planes[i].userData.side < 0; $('card').style.left = right ? 'auto' : '6vw'; $('card').style.right = right ? '6vw' : 'auto'; $('ctr').textContent = String(i + 1).padStart(2, '0');
+  document.querySelectorAll('#chap a').forEach((a, k) => a.classList.toggle('on', k === i)); gsap.fromTo('#card', { opacity: 0, y: 30, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .7, ease: 'expo.out' }); gsap.from('#cs div', { y: 14, opacity: 0, stagger: .07, duration: .5, delay: .15 }); };
+const tmpC = new THREE.Color(), clock = new THREE.Clock();
+gsap.ticker.add(() => {
+  const dt = Math.max(Math.min(clock.getDelta(), .05), 1e-3), b = tc.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return;
+  const endZ = -(P.length - 1) * GAP - 12 + 9; z += ((6 + (endZ - 6) * target) - z) * Math.min(1, dt * 2.6); vel += ((lastZ - z) / dt - vel) * .1; lastZ = z;
+  const ci = THREE.MathUtils.clamp((-z - 3) / GAP, 0, P.length - 1), i0 = Math.floor(ci), f = ci - i0, i1 = Math.min(P.length - 1, i0 + 1);
+  const tx = planes[i0].position.x * (1 - f) + planes[i1].position.x * f; lx += (tx * .6 - lx) * Math.min(1, dt * 2.5);
+  cam.position.set(mx * 1.6 + lx * .3, -my, z); cam.lookAt(lx + mx * .6, -my * .3, z - 10); cam.rotation.z += Math.sin(z * .07) * .04;
+  const idx = Math.round(ci); if (idx !== cur) { cur = idx; show(idx); }
+  planes.forEach((g, i) => { const d = g.position.z - z, act = i === idx ? 1 : 0, o = THREE.MathUtils.clamp(1 - (Math.abs(d + 9) - 3) / 9, .1, 1) * THREE.MathUtils.smoothstep(-d, 1.5, 5.5);
+    g.userData.img.material.opacity = o; g.userData.frame.material.opacity = .12 * o; g.userData.halo.material.opacity += ((act ? .42 : .08) * o - g.userData.halo.material.opacity) * .06; g.userData.glow.material.opacity += (((i === hover ? .16 : act * .07) * o) - g.userData.glow.material.opacity) * .1;
+    g.rotation.y += ((-g.userData.side * (act ? .12 : .32)) - g.rotation.y) * .06; g.position.y += (((i % 3 - 1) * .5 + Math.sin(clock.elapsedTime + i) * .15) - g.position.y) * .05; g.scale.setScalar((g.userData.base || 1) * (1 + (i === hover ? .03 : 0))); });
+  tmpC.set(P[idx].c); rings.forEach((m, k) => { m.material.color.lerp(tmpC.lerp(new THREE.Color('#8fa0d8'), .55), .04); m.material.opacity = .06 + .1 * Math.max(0, Math.sin(clock.elapsedTime * 2 - k * .5)); m.rotation.z += dt * .05 * (k % 2 ? 1 : -1); });
+  const len = Math.min(.3 + Math.abs(vel) * .25, 14); sd.forEach((s, k) => { if (s.z > z + 2) s.z -= GAP * P.length + 30; sp.set([s.x, s.y, s.z, s.x, s.y, s.z - len], k * 6); }); sg.attributes.position.needsUpdate = true;
+  BU.uT.value = clock.elapsedTime; BU.uZ.value = -z; BU.uA.value.lerp(new THREE.Color(P[idx].c), .03); BU.uR.value.set(tc.clientWidth, tc.clientHeight);
+  r.clear(); r.render(bgS, bgC); r.render(scene, cam);
+});
+document.querySelectorAll('.mag').forEach(m => { m.addEventListener('pointermove', e => { const bb = m.getBoundingClientRect(); gsap.to(m, { x: (e.clientX - bb.left - bb.width / 2) * .35, y: (e.clientY - bb.top - bb.height / 2) * .35, duration: .4 }); }); m.addEventListener('pointerleave', () => gsap.to(m, { x: 0, y: 0, duration: .9, ease: 'elastic.out(1,.4)' })); });
+window.__ready = true;
+</script>
+</body></html>
